@@ -15,25 +15,7 @@ class SproutAir extends PurifierDeviceBase {
         await Promise.all(this.capabilitiesAddition.map((capability) => this.checkForCapability(capability)));
         await super.onInit();
 
-        this.registerCapabilityListener("onoff", async (value) => {
-            if (!value) await this.setCapabilityValue("sproutAirCapability", "off");
-            await this.setMode(value ? "on" : "off");
-            await this.updateDevice();
-        });
-        this.registerCapabilityListener("sproutAirCapability", async (value) => {
-            if (value === "off") await this.setCapabilityValue("onoff", false);
-            else await this.setCapabilityValue("onoff", true);
-            await this.setMode(value);
-        });
-
-        this.registerCapabilityListener("fanSpeed0to3", async (value) => {
-            if (value === 0) await this.triggerCapabilityListener("onoff", false);
-            else {
-                await this.setCapabilityValue("onoff", true);
-                await this.setCapabilityValue("sproutAirCapability", "manual");
-                await this.setMode("fan_speed_" + value);
-            }
-        })
+        this.registerModeListeners("sproutAirCapability", "fanSpeed0to3");
 
         this.log('SproutAir has been initialized');
     }
@@ -63,16 +45,7 @@ class SproutAir extends PurifierDeviceBase {
     async updateDevice(): Promise<void> {
         await super.updateDevice();
         if (this.device.status) {
-            if (this.hasCapability("sproutAirCapability")) {
-                if (this.device.status?.mode === "manual")
-                    this.setCapabilityValue('sproutAirCapability', "manual").catch(this.error);
-                if (this.device.status.mode === "sleep")
-                    this.setCapabilityValue('sproutAirCapability', "sleep").catch(this.error);
-                if (this.device.status.mode === "auto")
-                    this.setCapabilityValue('sproutAirCapability', "auto").catch(this.error)
-                if (!this.device.status.enabled)
-                    this.setCapabilityValue('sproutAirCapability', "off").catch(this.error);
-            }
+            await this.updateModeCapability("sproutAirCapability");
         }
         this.log("Updating device status!");
     }

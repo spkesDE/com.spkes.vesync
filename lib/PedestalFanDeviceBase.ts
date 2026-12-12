@@ -3,6 +3,7 @@ import PedestalFan from "../tsvesync/devices/towerfan/PedestalFan";
 
 /** Pedestal fans. The manifest of the driver decides the fan levels and the vertical oscillation. */
 export default class PedestalFanDeviceBase extends TowerFanDeviceBase {
+    protected readonly modeCapability = "pedestalFanCapability";
     device!: PedestalFan;
     private lastKnownChildLock: boolean | null = null;
     private lastKnownCalibrationProgress: number | null = null;
@@ -13,24 +14,11 @@ export default class PedestalFanDeviceBase extends TowerFanDeviceBase {
         await Promise.all(capabilities.map((capability) => this.checkForCapability(capability)));
         await super.onInit();
 
-        this.registerCapabilityListener("pedestalFanCapability", async (value) => {
-            if (value === "off") await this.setCapabilityValue("onoff", false);
-            else await this.setCapabilityValue("onoff", true);
-            await this.setMode(value);
-        });
-
         const fanSpeedCapability = this.hasCapability("fanSpeed0to5") ? "fanSpeed0to5" : "fanSpeed0to12";
-        this.registerCapabilityListener(fanSpeedCapability, async (value) => {
-            // Set to normal mode if not already
-            if(this.getCapabilityValue("pedestalFanCapability") !== "normal") {
-                await this.setCapabilityValue("pedestalFanCapability", "normal");
-            }
-            await this.setMode("fan_speed_" + value);
-        });
+        this.registerCapabilityListener(fanSpeedCapability, (value) => this.setMode("fan_speed_" + value));
 
         if (this.hasVerticalOscillation()) this.registerCapabilityListener("pedestalFanVerticalOscillation", async (value) => {
-            this.assertCommandSucceeded(await this.device.setVerticalOscillationSwitch(value));
-            void this.updateDevice();
+            await this.runCommandWithOptimisticCapability("pedestalFanVerticalOscillation", value, () => this.device.setVerticalOscillationSwitch(value));
         });
 
         this.log('PedestalFan has been initialized');
@@ -84,13 +72,6 @@ export default class PedestalFanDeviceBase extends TowerFanDeviceBase {
         await super.updateDevice();
 
         if(this.device.status) {
-            if(this.hasCapability("pedestalFanCapability")) {
-                if (!this.device.status.powerSwitch) {
-                    await this.setCapabilityValue("pedestalFanCapability", "off");
-                } else {
-                    await this.setCapabilityValue("pedestalFanCapability", this.device.status.workMode);
-                }
-            }
             await this.setCapabilityIfPresent("pedestalFanVerticalOscillation", Boolean(this.device.status.verticalOscillationState));
             await this.setCapabilityIfPresent("pedestalFanChildLock", Boolean(this.device.status.childLock));
             await this.setCapabilityIfPresent(

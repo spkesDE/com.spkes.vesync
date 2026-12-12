@@ -19,27 +19,10 @@ class Oasis450S extends HumidifierDeviceBase {
         await Promise.all(this.capabilitiesAddition.map((capability) => this.checkForCapability(capability)));
         await super.onInit();
 
-        this.registerCapabilityListener("onoff", async (value) => {
-            if (!value) this.setCapabilityValue("oasis450sCapability", "off").then();
-            await this.setMode(value ? "on" : "off");
-            await this.updateDevice();
-        });
-        this.registerCapabilityListener("oasis450sCapability", async (value) => {
-            if (value === "off") this.setCapabilityValue("onoff", false).then();
-            else this.setCapabilityValue("onoff", true).then();
-            await this.setMode(value);
-        });
-        this.registerCapabilityListener("fanSpeed0to9", async (value) => {
-            if (value === 0) this.triggerCapabilityListener("onoff", false).then();
-            else {
-                this.setCapabilityValue("onoff", true).then();
-                this.setCapabilityValue("oasis450sCapability", "manual").then();
-                await this.setMode("fan_speed_" + value);
-            }
-        })
+        this.registerModeListeners("oasis450sCapability", "fanSpeed0to9");
 
         this.registerCapabilityListener("warmFanSpeed0to3", async (value) => {
-            await this.setMode("warm_fan_speed_" + value);
+            await this.runCommandWithOptimisticCapability("warmFanSpeed0to3", value, () => this.setMode("warm_fan_speed_" + value));
         })
 
         this.log('Oasis450S has been initialized');
@@ -95,18 +78,9 @@ class Oasis450S extends HumidifierDeviceBase {
         await super.updateDevice();
         if (this.device.status && this.getAvailable()) {
             await this.setCapabilityIfPresent('onoff', this.device.status.enabled);
-            if (this.hasCapability("oasis450sCapability")) {
-                if (this.device.status.mode === "manual")
-                    this.setCapabilityValue('oasis450sCapability', "manual").catch(this.error);
-                if (this.device.status.mode === "sleep")
-                    this.setCapabilityValue('oasis450sCapability', "sleep").catch(this.error);
-                if (this.device.status.mode === "auto" || this.device.status.mode === "humidity")
-                    this.setCapabilityValue('oasis450sCapability', "auto").catch(this.error);
-                if (!this.device.status.enabled)
-                    this.setCapabilityValue('oasis450sCapability', "off").catch(this.error);
-            }
-            if (this.hasCapability("warmFanSpeed0to3") && this.device.status.enabled) {
-                this.setCapabilityValue('warmFanSpeed0to3', this.device.status.warm_mist_level).catch(this.error);
+            await this.updateModeCapability("oasis450sCapability");
+            if (this.device.status.enabled) {
+                await this.setCapabilityIfPresent('warmFanSpeed0to3', this.device.status.warm_mist_level);
             }
             this.log("Device has been updated!");
         }

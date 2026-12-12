@@ -18,25 +18,7 @@ class Classic200s extends HumidifierDeviceBase {
     async onInit() {
         await Promise.all(this.capabilitiesAddition.map((capability) => this.checkForCapability(capability)));
         await super.onInit();
-        this.registerCapabilityListener("onoff", async (value) => {
-            if (!value) await this.setCapabilityValue("classic200sCapability", "off");
-            await this.setMode(value ? "on" : "off");
-            await this.updateDevice();
-        });
-        this.registerCapabilityListener("classic200sCapability", async (value) => {
-            if (value === "off") await this.setCapabilityValue("onoff", false);
-            else await this.setCapabilityValue("onoff", true);
-            await this.setMode(value);
-        });
-
-        this.registerCapabilityListener("fanSpeed0to9", async (value) => {
-            if (value === 0) await this.triggerCapabilityListener("onoff", false);
-            else {
-                await this.setCapabilityValue("onoff", true);
-                await this.setCapabilityValue("classic200sCapability", "manual");
-                await this.setMode("fan_speed_" + value);
-            }
-        })
+        this.registerModeListeners("classic200sCapability", "fanSpeed0to9");
         this.log('Classic200s has been initialized');
     }
 
@@ -52,14 +34,7 @@ class Classic200s extends HumidifierDeviceBase {
         await super.updateDevice();
         if (this.device.status && this.getAvailable()) {
             await this.setCapabilityIfPresent('onoff', this.device.status.enabled);
-            if (this.hasCapability("classic200sCapability")) {
-                if (this.device.status.mode === "manual")
-                    this.setCapabilityValue("classic200sCapability", "manual").catch(this.error);
-                if (this.device.status.mode === "auto")
-                    this.setCapabilityValue('classic200sCapability', "auto").catch(this.error);
-                if (!this.device.status.enabled)
-                    this.setCapabilityValue('classic200sCapability', "off").catch(this.error);
-            }
+            await this.updateModeCapability("classic200sCapability");
         }
         this.log("Updating device status!");
     }
