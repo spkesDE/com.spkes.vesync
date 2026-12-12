@@ -3,6 +3,8 @@ import type BasicDevice from "../tsvesync/lib/BasicDevice";
 import type VeSync from "../tsvesync/VeSync";
 import {getErrorMessage} from "./utils/error";
 
+const DEVICE_IS_OFF_CODE = 11005000;
+
 type CapabilityValue = string | number | boolean;
 type ApiCommandResponse = {
     code?: number;
@@ -236,6 +238,10 @@ export default class HomeyDeviceBase extends Homey.Device {
     public assertCommandSucceeded(response: ApiCommandResponse | void): void {
         if (!response) {
             return;
+        }
+
+        if (response.result?.code === DEVICE_IS_OFF_CODE) {
+            throw new Error(this.homey.__("devices.is_off"));
         }
 
         const requestFailed = response.code !== undefined && response.code !== 0;
