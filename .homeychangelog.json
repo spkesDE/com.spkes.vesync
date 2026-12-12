@@ -307,5 +307,8 @@
   },
   "1.0.37": {
     "en": "Add 13 device types, keep the selected mode and fix humidifier controls"
+  },
+  "1.0.38": {
+    "en": "New image for the light bulb"
   }
 }
