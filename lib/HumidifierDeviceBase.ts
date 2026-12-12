@@ -213,7 +213,7 @@ export default class HumidifierDeviceBase extends HomeyDeviceBase {
 
     async onSettings(settings: { oldSettings: any, newSettings: any, changedKeys: string[] }): Promise<string | void> {
         if (settings.changedKeys.includes("humidity"))
-            await this.device.setTargetHumidity(settings.newSettings.humidity ?? 45).catch(this.error);
+            this.assertCommandSucceeded(await this.device.setTargetHumidity(settings.newSettings.humidity ?? 45));
     }
 
     private getFlowMode(): string | null {

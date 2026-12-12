@@ -143,7 +143,7 @@ export default class VeSyncApp extends Homey.App {
             }
 
             const device = (args.device as any).device as BasicHumidifier;
-            await device.setTargetHumidity(targetHumidity);
+            (args.device as any).assertCommandSucceeded(await device.setTargetHumidity(targetHumidity));
             await (args.device as any).updateDevice();
             return true;
         });
