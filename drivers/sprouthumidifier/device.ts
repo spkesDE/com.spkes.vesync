@@ -100,7 +100,6 @@ class SproutHumidifier extends HumidifierDeviceBase {
         if (mode === "off" || SproutHumidifierApi.hasMode(mode)) {
             await this.setCapabilityIfPresent("sproutHumidifierCapability", mode);
         }
-        await this.setCapabilityIfPresent("display_toggle", status.indicator_light_switch);
         if (automaticDrying !== undefined) await this.setCapabilityIfPresent("sprout_automatic_drying", automaticDrying);
         if (wickFilterLife !== undefined) await this.setCapabilityIfPresent("measure_filter_life", wickFilterLife);
         if (hepaFilterLife !== undefined) await this.setCapabilityIfPresent("measure_hepa_filter_life", hepaFilterLife);

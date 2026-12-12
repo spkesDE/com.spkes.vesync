@@ -22,7 +22,7 @@ export default class HumidifierDeviceBase extends HomeyDeviceBase {
     private registerCapabilityListeners(): void {
         if (this.hasCapability("display_toggle"))
             this.registerCapabilityListener("display_toggle", async (value) => {
-                this.assertCommandSucceeded(await this.device.setDisplay(value));
+                await this.runCommandWithOptimisticCapability('display_toggle', value, () => this.device.setDisplay(value));
                 this.log(`Display: ${value}`);
             });
         if (this.hasCapability("nightlight_toggle"))
@@ -176,7 +176,8 @@ export default class HumidifierDeviceBase extends HomeyDeviceBase {
         this.lastKnownWaterLacks = waterLacks;
 
 
-        // Nightlight state
+        // Display and nightlight state
+        await this.setCapabilityIfPresent('display_toggle', status.result.result.indicator_light_switch);
         await this.setCapabilityIfPresent('nightlight_toggle', status.result.result.night_light_brightness > 0);
 
         // Update target humidity setting
