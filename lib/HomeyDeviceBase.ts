@@ -44,6 +44,7 @@ export default class HomeyDeviceBase extends Homey.Device {
         'fanSpeed0to5',
         'fanSpeed0to9',
         'fanSpeed0to12',
+        'fanSpeed0to34',
     ];
 
     /**
