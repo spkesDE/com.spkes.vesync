@@ -26,7 +26,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s"
+      "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|turboblaze|cs358|cs158"
     }
   ]
 }

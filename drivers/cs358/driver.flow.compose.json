@@ -1,0 +1,44 @@
+{
+  "actions": [
+    {
+      "id": "startPresetCS358",
+      "title": {
+        "en": "Start preset",
+        "de": "Preset starten"
+      },
+      "titleFormatted": {
+        "en": "Start [[preset]]",
+        "de": "Starte [[preset]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "preset",
+          "title": {
+            "en": "Preset"
+          },
+          "values": [
+            {"id": "steak", "label": {"en": "Steak", "de": "Steak"}},
+            {"id": "chicken", "label": {"en": "Chicken", "de": "Huhn"}},
+            {"id": "seafood", "label": {"en": "Seafood", "de": "Meeresfrüchte"}},
+            {"id": "frozen", "label": {"en": "Frozen", "de": "Gefrorenes"}},
+            {"id": "french_fries", "label": {"en": "French Fries", "de": "Pommes frites"}},
+            {"id": "veggies", "label": {"en": "Vegetables", "de": "Gemüse"}},
+            {"id": "bake", "label": {"en": "Bake", "de": "Backen"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stopCookCS358",
+      "title": {
+        "en": "Stop cooking",
+        "de": "Kochen stoppen"
+      },
+      "titleFormatted": {
+        "en": "Stop cooking",
+        "de": "Kochen stoppen"
+      }
+    }
+  ]
+}
