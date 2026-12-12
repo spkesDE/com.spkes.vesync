@@ -92,9 +92,14 @@ export default class BasicDevice {
                 method: method,
                 source: 'APP',
                 data: payload,
+                ...this.getPayloadExtras(),
             }
         };
 
         return ApiHelper.callApi(this.api, ApiCalls.BYPASS_V2, type, requestPayload);
+    }
+
+    protected getPayloadExtras(): Record<string, unknown> {
+        return {};
     }
 }

@@ -1,6 +1,6 @@
 import IApiResponse from "../models/IApiResponse";
 import BasicDevice from "./BasicDevice";
-import IGetAirFryerMultiStatus from "../models/airfryer/IGetAirFryerMultiStatus";
+import IGetAirFryerMultiStatus, {IAirFryerStatusItem} from "../models/airfryer/IGetAirFryerMultiStatus";
 import {IAirFryerPreset} from "../models/airfryer/IAirFryerPreset";
 import IStartMultiCookPayload, {IAirFryerCookConfig} from "../models/airfryer/IStartMultiCookPayload";
 import {IAirFryerRecipeMeta} from "../models/airfryer/IAirFryerRecipeMeta";
@@ -52,6 +52,18 @@ export default class BasicAirFryer extends BasicDevice {
 
     public async setTempUnit(unit: 'c' | 'f'): Promise<IApiResponse<any>> {
         return this.post('setTempUnit', { unit });
+    }
+
+    public findChamberStatus(statusList: IAirFryerStatusItem[], chamber: number): IAirFryerStatusItem | undefined {
+        return statusList.find((item) => item.chamber === chamber);
+    }
+
+    public getEndCookChamber(chamber: number): number {
+        return chamber;
+    }
+
+    public getEndCookFallbackChamber(): number | null {
+        return 4;
     }
 
     public getPreset(mode: string): IAirFryerPreset | undefined {

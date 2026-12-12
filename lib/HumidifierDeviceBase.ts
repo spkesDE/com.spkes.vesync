@@ -159,6 +159,7 @@ export default class HumidifierDeviceBase extends HomeyDeviceBase {
         await this.setCapabilityIfPresent('fanSpeed0to4', fanSpeed);
         await this.setCapabilityIfPresent('fanSpeed0to5', fanSpeed);
         await this.setCapabilityIfPresent('fanSpeed0to9', fanSpeed);
+        await this.setCapabilityIfPresent('fanSpeed0to34', fanSpeed);
 
         // Humidity updates
         await this.setCapabilityIfPresent('measure_humidity', status.result.result.humidity ?? 0);

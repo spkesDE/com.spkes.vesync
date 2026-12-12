@@ -1,0 +1,28 @@
+{
+  "title": {
+    "en": "Set fan level",
+    "de": "Lüftergeschwindigkeit"
+  },
+  "titleFormatted": {
+    "en": "Set fan level to [[level]]",
+    "de": "Setzte Lüftergeschwindigkeit zu [[level]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=superiorstudio450s"
+    },
+    {
+      "type": "range",
+      "name": "level",
+      "title": {
+        "en": "Level",
+        "de": "Lüftergeschwindigkeit"
+      },
+      "min": 1,
+      "max": 34,
+      "step": 1
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.spkes.vesync",
-  "version": "1.0.25",
+  "version": "1.0.35",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "brandColor": "#11c8bd",
@@ -157,7 +157,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s"
           }
         ]
       },
@@ -181,7 +181,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s"
           }
         ]
       },
@@ -213,7 +213,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s"
           }
         ]
       },
@@ -227,7 +227,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s"
           }
         ]
       },
@@ -265,7 +265,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|vital100s|vital200s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superiorstudio450s|vital100s|vital200s"
           }
         ]
       },
@@ -279,7 +279,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|vital100s|vital200s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superiorstudio450s|vital100s|vital200s"
           }
         ]
       },
@@ -379,7 +379,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|oasis450s|oasis1000s|sprouthumidifier"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superiorstudio450s"
           }
         ]
       },
@@ -561,7 +561,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|oasis450s|oasis1000s|sprouthumidifier"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superiorstudio450s"
           }
         ]
       },
@@ -575,7 +575,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|oasis450s|oasis1000s|sprouthumidifier"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superiorstudio450s"
           }
         ]
       },
@@ -589,7 +589,55 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|oasis450s|oasis1000s|sprouthumidifier"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superiorstudio450s"
+          }
+        ]
+      },
+      {
+        "id": "sprout_drying_status_changed",
+        "title": {
+          "en": "The drying status changed",
+          "de": "Der Trocknungsstatus hat sich geändert"
+        },
+        "tokens": [
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Drying status",
+              "de": "Trocknungsstatus"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          }
+        ]
+      },
+      {
+        "id": "sprout_manual_fan_level_changed",
+        "title": {
+          "en": "The manual fan level changed",
+          "de": "Die manuelle Lüfterstufe hat sich geändert"
+        },
+        "tokens": [
+          {
+            "name": "level",
+            "type": "number",
+            "title": {
+              "en": "Fan level",
+              "de": "Lüfterstufe"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
           }
         ]
       }
@@ -619,7 +667,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|core200s|core400s|core600s|dual200s|lv131s|lv600s|oasis1000s|oasis450s|vital100s|vital200s"
+            "filter": "driver_id=classic200s|classic300s|core200s|core400s|core600s|dual200s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|sprouthumidifier|superiorstudio450s|vital100s|vital200s"
           },
           {
             "type": "checkbox",
@@ -806,6 +854,35 @@
           {
             "type": "device",
             "name": "device",
+            "filter": "driver_id=superiorstudio450s"
+          },
+          {
+            "type": "range",
+            "name": "level",
+            "title": {
+              "en": "Level",
+              "de": "Lüftergeschwindigkeit"
+            },
+            "min": 1,
+            "max": 34,
+            "step": 1
+          }
+        ],
+        "id": "fan_speed_0_34"
+      },
+      {
+        "title": {
+          "en": "Set fan level",
+          "de": "Lüftergeschwindigkeit"
+        },
+        "titleFormatted": {
+          "en": "Set fan level to [[level]]",
+          "de": "Setzte Lüftergeschwindigkeit zu [[level]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
             "filter": "driver_id=core400s|vital200s|vital100s|core600s"
           },
           {
@@ -862,7 +939,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core300s"
+            "filter": "driver_id=core300s|neoclassic650s"
           },
           {
             "type": "dropdown",
@@ -1065,7 +1142,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic300s"
+            "filter": "driver_id=classic300s|neoclassic650s"
           },
           {
             "type": "range",
@@ -1097,10 +1174,66 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|vital100s|vital200s"
+            "filter": "driver_id=cafdc111saeu|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superiorstudio450s|vital100s|vital200s"
           }
         ],
         "id": "refresh_device_status"
+      },
+      {
+        "title": {
+          "en": "Set mode",
+          "de": "Modus setzen"
+        },
+        "titleFormatted": {
+          "en": "Set mode [[mode]]",
+          "de": "Modus auf [[mode]] setzen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=neoclassic650s|superiorstudio450s"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "de": "Modus"
+            },
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off",
+                  "de": "Aus"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Auto Mode",
+                  "de": "Auto Modus"
+                }
+              },
+              {
+                "id": "sleep",
+                "title": {
+                  "en": "Sleep Mode",
+                  "de": "Sleep Modus"
+                }
+              },
+              {
+                "id": "manual",
+                "title": {
+                  "en": "Manual Mode",
+                  "de": "Manueller Modus"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_humidifier_mode"
       },
       {
         "title": {
@@ -1115,7 +1248,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|oasis1000s|oasis450s|sprouthumidifier"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis1000s|oasis450s|sprouthumidifier|superiorstudio450s"
           },
           {
             "type": "range",
@@ -1485,6 +1618,93 @@
                 }
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "startPresetCAFTF102S",
+        "title": {
+          "en": "Start preset",
+          "de": "Preset starten"
+        },
+        "titleFormatted": {
+          "en": "Start [[preset]]",
+          "de": "Starte [[preset]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=caftf102s"
+          },
+          {
+            "type": "dropdown",
+            "name": "preset",
+            "title": {
+              "en": "Preset"
+            },
+            "values": [
+              {
+                "id": "airfry",
+                "label": {
+                  "en": "Air Fry",
+                  "de": "Heißluftfrittieren"
+                }
+              },
+              {
+                "id": "bake",
+                "label": {
+                  "en": "Bake",
+                  "de": "Backen"
+                }
+              },
+              {
+                "id": "roast",
+                "label": {
+                  "en": "Roast",
+                  "de": "Braten"
+                }
+              },
+              {
+                "id": "grill",
+                "label": {
+                  "en": "Grill",
+                  "de": "Grillen"
+                }
+              },
+              {
+                "id": "reheat",
+                "label": {
+                  "en": "Reheat",
+                  "de": "Aufwärmen"
+                }
+              },
+              {
+                "id": "dry",
+                "label": {
+                  "en": "Dry",
+                  "de": "Trocknen"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stopCookCAFTF102S",
+        "title": {
+          "en": "Stop cooking",
+          "de": "Kochen stoppen"
+        },
+        "titleFormatted": {
+          "en": "Stop cooking",
+          "de": "Kochen stoppen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=caftf102s"
           }
         ]
       },
@@ -2395,6 +2615,61 @@
         ]
       },
       {
+        "id": "sprout_set_drying",
+        "title": {
+          "en": "Start or stop wick drying",
+          "de": "Filtertrocknung starten oder stoppen"
+        },
+        "titleFormatted": {
+          "en": "Set wick drying to [[enabled]]",
+          "de": "Filtertrocknung auf [[enabled]] setzen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          },
+          {
+            "type": "checkbox",
+            "name": "enabled",
+            "title": {
+              "en": "On/Off",
+              "de": "An/Aus"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sprout_set_manual_fan_level",
+        "title": {
+          "en": "Set manual fan level",
+          "de": "Manuelle Lüfterstufe setzen"
+        },
+        "titleFormatted": {
+          "en": "Set manual fan level to [[level]]",
+          "de": "Manuelle Lüfterstufe auf [[level]] setzen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          },
+          {
+            "type": "range",
+            "name": "level",
+            "title": {
+              "en": "Fan level",
+              "de": "Lüfterstufe"
+            },
+            "min": 1,
+            "max": 2,
+            "step": 1
+          }
+        ]
+      },
+      {
         "id": "setModeSproutHumidifier",
         "title": {
           "en": "Set mode",
@@ -2570,6 +2845,51 @@
                 }
               }
             ]
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "sprout_is_drying",
+        "title": {
+          "en": "Wick drying is running",
+          "de": "Die Filtertrocknung läuft"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          }
+        ]
+      },
+      {
+        "id": "sprout_manual_fan_level_is",
+        "title": {
+          "en": "The manual fan level is",
+          "de": "Die manuelle Lüfterstufe ist"
+        },
+        "titleFormatted": {
+          "en": "The manual fan level is [[level]]",
+          "de": "Die manuelle Lüfterstufe ist [[level]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          },
+          {
+            "type": "range",
+            "name": "level",
+            "title": {
+              "en": "Fan level",
+              "de": "Lüfterstufe"
+            },
+            "min": 1,
+            "max": 2,
+            "step": 1
           }
         ]
       }
@@ -2762,6 +3082,100 @@
         }
       ],
       "id": "cafp583s"
+    },
+    {
+      "name": {
+        "en": "Cosori Dual Blaze TwinFry Air Fryer (Experimental)",
+        "de": "Cosori Dual Blaze TwinFry Heissluftfritteuse (Experimentell)"
+      },
+      "class": "airfryer",
+      "capabilities": [
+        "onoff",
+        "airfryerProgram",
+        "measure_airfryer_remaining_time",
+        "airfryerCookStatus",
+        "measure_airfryer_hold_time",
+        "measure_airfryer_cook_set_time",
+        "target_temperature",
+        "measure_temperature",
+        "measure_airfryer_current_remaining_time"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 55,
+          "max": 240,
+          "step": 5
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/caftf102s/assets/images/small.png",
+        "large": "/drivers/caftf102s/assets/images/large.png",
+        "xlarge": "/drivers/caftf102s/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "caftf102s"
     },
     {
       "name": {
@@ -3853,6 +4267,106 @@
     },
     {
       "name": {
+        "en": "NeoClassic 650S (Experimental)"
+      },
+      "class": "humidifier",
+      "capabilities": [
+        "humidifierMode",
+        "onoff",
+        "measure_humidity",
+        "alarm_water_lacks",
+        "fanSpeed0to5",
+        "display_toggle",
+        "nightlight_toggle"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/neoclassic650s/assets/images/small.png",
+        "large": "/drivers/neoclassic650s/assets/images/large.png",
+        "xlarge": "/drivers/neoclassic650s/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "neoclassic650s",
+      "settings": [
+        {
+          "id": "humidity",
+          "type": "number",
+          "label": {
+            "en": "Target Humidity",
+            "de": "Zielfeuchtigkeit"
+          },
+          "value": 45,
+          "min": 30,
+          "max": 80,
+          "units": {
+            "en": "%"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
         "en": "Oasis1000S"
       },
       "class": "humidifier",
@@ -4291,7 +4805,13 @@
         "alarm_water_lacks",
         "fanSpeed0to2",
         "display_toggle",
-        "nightlight_toggle"
+        "nightlight_toggle",
+        "sprout_drying",
+        "sprout_automatic_drying",
+        "sprout_drying_status",
+        "measure_drying_remaining",
+        "measure_filter_life",
+        "measure_hepa_filter_life"
       ],
       "platforms": [
         "local"
@@ -4362,6 +4882,105 @@
         }
       ],
       "id": "sprouthumidifier",
+      "settings": [
+        {
+          "id": "humidity",
+          "type": "number",
+          "label": {
+            "en": "Target Humidity",
+            "de": "Zielfeuchtigkeit"
+          },
+          "value": 45,
+          "min": 30,
+          "max": 80,
+          "units": {
+            "en": "%"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Superior Studio 450S (Experimental)"
+      },
+      "class": "humidifier",
+      "capabilities": [
+        "humidifierMode",
+        "onoff",
+        "measure_humidity",
+        "alarm_water_lacks",
+        "fanSpeed0to34",
+        "display_toggle"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/superiorstudio450s/assets/images/small.png",
+        "large": "/drivers/superiorstudio450s/assets/images/large.png",
+        "xlarge": "/drivers/superiorstudio450s/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "superiorstudio450s",
       "settings": [
         {
           "id": "humidity",
@@ -5364,6 +5983,22 @@
       "uiComponent": "slider",
       "icon": "/assets/capability_icons/heating_level.svg"
     },
+    "fanSpeed0to34": {
+      "type": "number",
+      "title": {
+        "en": "Fan Level",
+        "de": "Lüfter Geschwindigkeit"
+      },
+      "min": 0,
+      "max": 34,
+      "step": 1,
+      "decimals": 0,
+      "getable": true,
+      "setable": true,
+      "uiQuickAction": false,
+      "uiComponent": "slider",
+      "icon": "/assets/capability_icons/heating_level.svg"
+    },
     "fanSpeed0to4": {
       "type": "number",
       "title": {
@@ -5411,6 +6046,48 @@
       "uiQuickAction": false,
       "uiComponent": "slider",
       "icon": "/assets/capability_icons/heating_level.svg"
+    },
+    "humidifierMode": {
+      "type": "enum",
+      "title": {
+        "en": "Mode",
+        "de": "Modus"
+      },
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "de": "Aus"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto Mode",
+            "de": "Auto Modus"
+          }
+        },
+        {
+          "id": "sleep",
+          "title": {
+            "en": "Sleep Mode",
+            "de": "Sleep Modus"
+          }
+        },
+        {
+          "id": "manual",
+          "title": {
+            "en": "Manual Mode",
+            "de": "Manueller Modus"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "uiQuickAction": true,
+      "icon": "/assets/icon.svg"
     },
     "lv131sCapability": {
       "type": "enum",
@@ -5564,11 +6241,38 @@
       "uiComponent": "sensor",
       "icon": "/assets/capability_icons/time-left.svg"
     },
+    "measure_drying_remaining": {
+      "type": "number",
+      "title": {
+        "en": "Drying time remaining",
+        "de": "Verbleibende Trocknungszeit"
+      },
+      "min": 0,
+      "decimals": 0,
+      "units": "min",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/time-left.svg"
+    },
     "measure_filter_life": {
       "type": "number",
       "title": {
         "en": "Filter life",
         "de": "Filterlebensdauer"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "units": "%",
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/filter_life.svg"
+    },
+    "measure_hepa_filter_life": {
+      "type": "number",
+      "title": {
+        "en": "HEPA filter life",
+        "de": "Lebensdauer des HEPA-Filters"
       },
       "getable": true,
       "setable": false,
@@ -5794,6 +6498,62 @@
       "uiQuickAction": false,
       "uiComponent": "sensor",
       "icon": "/assets/capability_icons/air_quality.svg"
+    },
+    "sprout_automatic_drying": {
+      "type": "boolean",
+      "title": {
+        "en": "Automatic wick drying",
+        "de": "Automatische Filtertrocknung"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capability_icons/filter_life.svg"
+    },
+    "sprout_drying": {
+      "type": "boolean",
+      "title": {
+        "en": "Wick drying",
+        "de": "Filtertrocknung"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capability_icons/filter_life.svg"
+    },
+    "sprout_drying_status": {
+      "type": "enum",
+      "title": {
+        "en": "Drying status",
+        "de": "Trocknungsstatus"
+      },
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "de": "Aus"
+          }
+        },
+        {
+          "id": "running",
+          "title": {
+            "en": "Running",
+            "de": "Läuft"
+          }
+        },
+        {
+          "id": "paused",
+          "title": {
+            "en": "Paused",
+            "de": "Pausiert"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/filter_life.svg"
     },
     "sproutAirCapability": {
       "type": "enum",

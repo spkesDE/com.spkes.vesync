@@ -1,6 +1,9 @@
 import BasicHumidifier from "../../lib/BasicHumidifier";
 import DeviceModes from "../../enum/DeviceModes";
 import IApiResponse from "../../models/IApiResponse";
+import IGetHumidifierStatus from "../../models/humidifier/IGetHumidifierStatus";
+
+const DEVICE_LIST_MAX_AGE_MS = 1000 * 10;
 
 export default class Superior6000S extends BasicHumidifier {
     static deviceModels = ['LEH-S601S-WUS', 'LEH-S601S-WUSR', 'LEH-S601S-WEUR', 'LEH-S602S-WUS'];
@@ -8,6 +11,8 @@ export default class Superior6000S extends BasicHumidifier {
     static features = [];
     static levels = [1, 2, 3, 4, 5, 6, 7, 8, 9];
     static modes = [DeviceModes.Auto, DeviceModes.Sleep, DeviceModes.Manual, DeviceModes.Humidity];
+    // Modes that have a different name in the VeSync API
+    static workModes: Record<string, string> = {[DeviceModes.Auto]: 'autoPro'};
 
     public async getHumidifierStatus(): Promise<IApiResponse<any>> {
         const status = await this.post<any>('getHumidifierStatus', {});
@@ -15,11 +20,9 @@ export default class Superior6000S extends BasicHumidifier {
             return status;
         }
 
-        const rawStatus = status.result?.result ?? {};
-        this.status = this.normalizeHumidifierStatus({
-            ...rawStatus,
-            workMode: rawStatus.workMode === 'autoPro' ? DeviceModes.Auto : rawStatus.workMode
-        });
+        const rawStatus = {...status.result?.result, ...await this.getDeviceListStatus()};
+        const mode = Object.entries(this.getWorkModes()).find(([, workMode]) => workMode === rawStatus.workMode)?.[0];
+        this.status = this.normalizeHumidifierStatus({...rawStatus, workMode: mode ?? rawStatus.workMode});
 
         return {
             ...status,
@@ -39,12 +42,12 @@ export default class Superior6000S extends BasicHumidifier {
 
     public async setHumidityMode(payload: string): Promise<IApiResponse<any>> {
         return await this.post('setHumidityMode', {
-            workMode: payload.toLowerCase() === DeviceModes.Auto ? 'autoPro' : payload.toLowerCase()
+            workMode: this.getWorkModes()[payload] ?? payload
         });
     }
 
-    public async setMistLevel(payload: number): Promise<IApiResponse<any>> {
-        if (!this.hasLevel(payload)) return Promise.reject('Invalid mist level');
+    public async setLevel(payload: number): Promise<IApiResponse<any>> {
+        if (!this.hasLevel(payload)) return Promise.reject(new Error('Invalid level'));
         return await this.post('setVirtualLevel', {
             levelIdx: 0,
             virtualLevel: payload,
@@ -79,5 +82,29 @@ export default class Superior6000S extends BasicHumidifier {
         });
     }
 
+    protected normalizeHumidifierStatus(rawStatus: any): IGetHumidifierStatus {
+        const status = super.normalizeHumidifierStatus(rawStatus);
+        const level = status.virtual_mist_level;
+        return {
+            ...status,
+            // mistLevel is only a coarse band on these models, virtualLevel is the level that can be set
+            mist_level: this.hasLevel(level) ? level : 1,
+            virtual_mist_level: status.enabled ? level : 0,
+        };
+    }
 
+    /**
+     * getHumidifierStatus can lag behind by minutes on newer models, while
+     * deviceProp in the device list is updated within seconds.
+     */
+    private async getDeviceListStatus(): Promise<Record<string, unknown>> {
+        const devices = await this.api.refreshDevices(DEVICE_LIST_MAX_AGE_MS).catch(() => []);
+        const deviceProp = devices.find(({device}) => device.cid === this.device.cid)?.device.deviceProp;
+        if (typeof deviceProp !== 'object' || deviceProp === null) return {};
+        return Object.fromEntries(Object.entries(deviceProp).filter(([, value]) => value != null));
+    }
+
+    private getWorkModes(): Record<string, string> {
+        return (this.constructor as typeof Superior6000S).workModes;
+    }
 }

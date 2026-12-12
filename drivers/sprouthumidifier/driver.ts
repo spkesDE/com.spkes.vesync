@@ -13,6 +13,17 @@ class SproutHumidifierDriver extends Homey.Driver {
 
         this.homey.flow.getActionCard("setModeSproutHumidifier").registerRunListener(async (args) =>
             args.device.triggerCapabilityListener("sproutHumidifierCapability", args.mode));
+        this.homey.flow.getActionCard("sprout_set_drying").registerRunListener((args) =>
+            args.device.triggerCapabilityListener("sprout_drying", args.enabled));
+        this.homey.flow.getActionCard("sprout_set_manual_fan_level").registerRunListener((args) => {
+            const level = Number(args.level);
+            if (!SproutHumidifier.hasLevel(level)) throw new Error("Invalid manual fan level");
+            return args.device.triggerCapabilityListener("fanSpeed0to2", level);
+        });
+        this.homey.flow.getConditionCard("sprout_is_drying").registerRunListener((args) =>
+            args.device.isDrying());
+        this.homey.flow.getConditionCard("sprout_manual_fan_level_is").registerRunListener((args) =>
+            args.device.getManualFanLevel() === Number(args.level));
     }
 
     /**

@@ -96,10 +96,11 @@ export default class AirFryerDeviceBase extends HomeyDeviceBase {
     }
 
     public async stopCooking(): Promise<void> {
-        this.assertCommandSucceeded(await this.device.endCook(this.getChamber()));
+        this.assertCommandSucceeded(await this.device.endCook(this.device.getEndCookChamber(this.getChamber())));
         const stopped = await this.waitForStandby(10000);
-        if (!stopped) {
-            this.assertCommandSucceeded(await this.device.endCook(4));
+        const fallbackChamber = this.device.getEndCookFallbackChamber();
+        if (!stopped && fallbackChamber !== null) {
+            this.assertCommandSucceeded(await this.device.endCook(fallbackChamber));
             await this.waitForStandby();
         }
         await this.updateDevice();
@@ -483,7 +484,7 @@ export default class AirFryerDeviceBase extends HomeyDeviceBase {
     }
 
     private getChamberStatus(statusList: IAirFryerStatusItem[]): IAirFryerStatusItem | undefined {
-        return statusList.find((item) => item.chamber === this.getChamber());
+        return this.device.findChamberStatus(statusList, this.getChamber());
     }
 
     private programIdToMode(programId: CookProgramId): string {

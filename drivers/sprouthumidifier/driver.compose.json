@@ -10,7 +10,13 @@
     "alarm_water_lacks",
     "fanSpeed0to2",
     "display_toggle",
-    "nightlight_toggle"
+    "nightlight_toggle",
+    "sprout_drying",
+    "sprout_automatic_drying",
+    "sprout_drying_status",
+    "measure_drying_remaining",
+    "measure_filter_life",
+    "measure_hepa_filter_life"
   ],
   "platforms": [
     "local"

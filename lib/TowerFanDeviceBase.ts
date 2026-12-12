@@ -149,8 +149,8 @@ export default class TowerFanDeviceBase extends HomeyDeviceBase {
         // Other status updates
         await this.setCapabilityIfPresent('measure_temperature', status.result.result.temperature);
         await this.setCapabilityIfPresent('onoff', Boolean(status.result.result.powerSwitch));
-        await this.setCapabilityIfPresent('oscillation_toggle', Boolean(status.result.result.oscillationState));
-        await this.setCapabilityIfPresent('display_toggle', Boolean(status.result.result.screenState));
-        await this.setCapabilityIfPresent('mute_toggle', Boolean(status.result.result.muteState));
+        await this.setCapabilityIfPresent('oscillation_toggle', Boolean(status.result.result.oscillationSwitch));
+        await this.setCapabilityIfPresent('display_toggle', Boolean(status.result.result.screenSwitch));
+        await this.setCapabilityIfPresent('mute_toggle', Boolean(status.result.result.muteSwitch));
     }
 }

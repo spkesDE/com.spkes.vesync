@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Drying time remaining",
+    "de": "Verbleibende Trocknungszeit"
+  },
+  "min": 0,
+  "decimals": 0,
+  "units": "min",
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability_icons/time-left.svg"
+}

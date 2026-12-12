@@ -99,6 +99,8 @@ export default class VeSyncApp extends Homey.App {
             args.device.triggerCapabilityListener("fanSpeed0to9", Number(args.level) ?? 1));
         this.homey.flow.getActionCard("fan_speed_0_12").registerRunListener((args) =>
             args.device.triggerCapabilityListener("fanSpeed0to12", Number(args.level) ?? 1));
+        this.homey.flow.getActionCard("fan_speed_0_34").registerRunListener((args) =>
+            args.device.triggerCapabilityListener("fanSpeed0to34", args.level));
         this.homey.flow.getActionCard("warm_fan_speed_0_3").registerRunListener((args) =>
             args.device.triggerCapabilityListener("warmFanSpeed0to3", Number(args.level) ?? 0));
 
@@ -145,6 +147,9 @@ export default class VeSyncApp extends Homey.App {
             await (args.device as any).updateDevice();
             return true;
         });
+
+        this.homey.flow.getActionCard("set_humidifier_mode").registerRunListener((args) =>
+            args.device.triggerCapabilityListener("humidifierMode", args.mode));
 
         /***********/
         /* Display */

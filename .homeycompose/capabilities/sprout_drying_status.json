@@ -1,0 +1,34 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Drying status",
+    "de": "Trocknungsstatus"
+  },
+  "values": [
+    {
+      "id": "off",
+      "title": {
+        "en": "Off",
+        "de": "Aus"
+      }
+    },
+    {
+      "id": "running",
+      "title": {
+        "en": "Running",
+        "de": "Läuft"
+      }
+    },
+    {
+      "id": "paused",
+      "title": {
+        "en": "Paused",
+        "de": "Pausiert"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability_icons/filter_life.svg"
+}
