@@ -1,5 +1,119 @@
 {
+  "triggers": [
+    {
+      "id": "sprout_drying_status_changed",
+      "title": {
+        "en": "The drying status changed",
+        "de": "Der Trocknungsstatus hat sich geändert"
+      },
+      "tokens": [
+        {
+          "name": "status",
+          "type": "string",
+          "title": {
+            "en": "Drying status",
+            "de": "Trocknungsstatus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sprout_manual_fan_level_changed",
+      "title": {
+        "en": "The manual fan level changed",
+        "de": "Die manuelle Lüfterstufe hat sich geändert"
+      },
+      "tokens": [
+        {
+          "name": "level",
+          "type": "number",
+          "title": {
+            "en": "Fan level",
+            "de": "Lüfterstufe"
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "sprout_is_drying",
+      "title": {
+        "en": "Wick drying is running",
+        "de": "Die Filtertrocknung läuft"
+      }
+    },
+    {
+      "id": "sprout_manual_fan_level_is",
+      "title": {
+        "en": "The manual fan level is",
+        "de": "Die manuelle Lüfterstufe ist"
+      },
+      "titleFormatted": {
+        "en": "The manual fan level is [[level]]",
+        "de": "Die manuelle Lüfterstufe ist [[level]]"
+      },
+      "args": [
+        {
+          "type": "range",
+          "name": "level",
+          "title": {
+            "en": "Fan level",
+            "de": "Lüfterstufe"
+          },
+          "min": 1,
+          "max": 2,
+          "step": 1
+        }
+      ]
+    }
+  ],
   "actions": [
+    {
+      "id": "sprout_set_drying",
+      "title": {
+        "en": "Start or stop wick drying",
+        "de": "Filtertrocknung starten oder stoppen"
+      },
+      "titleFormatted": {
+        "en": "Set wick drying to [[enabled]]",
+        "de": "Filtertrocknung auf [[enabled]] setzen"
+      },
+      "args": [
+        {
+          "type": "checkbox",
+          "name": "enabled",
+          "title": {
+            "en": "On/Off",
+            "de": "An/Aus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sprout_set_manual_fan_level",
+      "title": {
+        "en": "Set manual fan level",
+        "de": "Manuelle Lüfterstufe setzen"
+      },
+      "titleFormatted": {
+        "en": "Set manual fan level to [[level]]",
+        "de": "Manuelle Lüfterstufe auf [[level]] setzen"
+      },
+      "args": [
+        {
+          "type": "range",
+          "name": "level",
+          "title": {
+            "en": "Fan level",
+            "de": "Lüfterstufe"
+          },
+          "min": 1,
+          "max": 2,
+          "step": 1
+        }
+      ]
+    },
     {
       "id": "setModeSproutHumidifier",
       "title": {

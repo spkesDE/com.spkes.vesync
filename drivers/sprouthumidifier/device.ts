@@ -1,69 +1,134 @@
 import HumidifierDeviceBase from "../../lib/HumidifierDeviceBase";
-
+import DeviceModes from "../../tsvesync/enum/DeviceModes";
+import SproutHumidifierApi from "../../tsvesync/devices/humidifier/SproutHumidifier";
 
 class SproutHumidifier extends HumidifierDeviceBase {
-    private capabilitiesAddition: string[] = [
-        "sproutHumidifierCapability",
-        "onoff",
-        "measure_humidity",
-        "alarm_water_lacks",
-        "fanSpeed0to2",
-        "display_toggle",
-        "nightlight_toggle"
-    ]
+    declare device: SproutHumidifierApi;
+    private previousDryingState?: string;
+    private previousManualLevel?: number | null;
+    private pendingCommand = Promise.resolve();
 
     /**
      * onInit is called when the device is initialized.
      */
     async onInit() {
-        await Promise.all(this.capabilitiesAddition.map((capability) => this.checkForCapability(capability)));
+        const capabilities: string[] = this.driver.manifest.capabilities;
+        await Promise.all(capabilities.map((capability) => this.checkForCapability(capability)));
         await super.onInit();
         this.registerCapabilityListener("onoff", async (value) => {
-            if (!value) await this.setCapabilityValue("sproutHumidifierCapability", "off");
             await this.setMode(value ? "on" : "off");
             await this.updateDevice();
         });
-        this.registerCapabilityListener("sproutHumidifierCapability", async (value) => {
-            if (value === "off") await this.setCapabilityValue("onoff", false);
-            else await this.setCapabilityValue("onoff", true);
-            await this.setMode(value);
+        this.registerCapabilityListener("sproutHumidifierCapability", (mode) => this.setMode(mode));
+        this.registerCapabilityListener("fanSpeed0to2", (level) =>
+            level === 0 ? this.setMode("off") : this.runCommand(() => this.setManualFanLevel(level)));
+        this.registerCapabilityListener("sprout_drying", async (enabled) => {
+            await this.runCommand(async () => {
+                this.assertCommandSucceeded(await this.device.setDrying(enabled));
+                await this.setCapabilityOptimistically("sprout_drying", enabled);
+            });
+            await this.updateDevice();
         });
-
-        this.registerCapabilityListener("fanSpeed0to2", async (value) => {
-            if (value === 0) await this.triggerCapabilityListener("onoff", false);
-            else {
-                await this.setCapabilityValue("onoff", true);
-                await this.setCapabilityValue("sproutHumidifierCapability", "manual");
-                await this.setMode("fan_speed_" + value);
-            }
-        })
+        this.registerCapabilityListener("sprout_automatic_drying", (enabled) =>
+            this.runCommand(async () => {
+                this.assertCommandSucceeded(await this.device.setAutomaticDrying(enabled));
+                await this.setCapabilityOptimistically("sprout_automatic_drying", enabled);
+            }));
         this.log('SproutHumidifier has been initialized');
     }
 
     async setMode(value: string) {
-        if (!this.device.device) {
-            this.error("SproutHumidifier is not connected");
-            return;
+        await this.runCommand(async () => {
+            if (value === DeviceModes.Manual) {
+                await this.setManualFanLevel(this.device.status?.manualFanLevel ?? 1);
+                return;
+            }
+            if (value !== "on" && value !== "off" && !SproutHumidifierApi.hasMode(value)) {
+                throw new Error("Invalid humidifier mode");
+            }
+            await super.setMode(value);
+            if (value !== "on") await this.setCapabilityOptimistically("sproutHumidifierCapability", value);
+            if (value === "off") await this.setCapabilityOptimistically("fanSpeed0to2", 0);
+        });
+    }
+
+    private runCommand(command: () => Promise<void>): Promise<void> {
+        const result = this.pendingCommand.then(() => {
+            if (!this.device) throw new Error("Sprout Humidifier is not connected");
+            return command();
+        });
+        this.pendingCommand = result.catch(() => {});
+        return result;
+    }
+
+    private async setManualFanLevel(level: number): Promise<void> {
+        if (!SproutHumidifierApi.hasLevel(level)) throw new Error("Invalid manual fan level");
+        const poweredOn = this.getCapabilityValue("onoff") === true;
+        const isManual = this.getCapabilityValue("sproutHumidifierCapability") === DeviceModes.Manual;
+        await this.runCommandWithOptimisticCapabilities([
+            {capability: "onoff", value: true},
+            {capability: "sproutHumidifierCapability", value: DeviceModes.Manual},
+            ...this.getOptimisticFanSpeedUpdates(level),
+        ], async () => {
+            if (!poweredOn) this.assertCommandSucceeded(await this.device.setSwitch(true));
+            if (!isManual) this.assertCommandSucceeded(await this.device.setHumidityMode(DeviceModes.Manual));
+            return this.device.setLevel(level);
+        });
+    }
+
+    getManualFanLevel(): number | null {
+        const status = this.device?.status;
+        if (!this.getAvailable() || !status?.enabled || status.mode !== DeviceModes.Manual
+            || status.dryingState === "running" || status.dryingState === "paused") {
+            return null;
         }
-        await super.setMode(value);
+        return status.manualFanLevel ?? null;
+    }
+
+    isDrying(): boolean {
+        return this.getAvailable() && this.device?.status?.dryingState === "running";
     }
 
     async updateDevice(): Promise<void> {
         await super.updateDevice();
-        if (this.device.status && this.getAvailable()) {
-            await this.setCapabilityIfPresent('onoff', this.device.status.enabled);
-            if (this.hasCapability("sproutHumidifierCapability")) {
-                if (this.device.status.mode === "manual")
-                    this.setCapabilityValue("sproutHumidifierCapability", "manual").catch(this.error);
-                if (this.device.status.mode === "sleep")
-                    this.setCapabilityValue('sproutHumidifierCapability', "sleep").catch(this.error);
-                if (this.device.status.mode === "auto")
-                    this.setCapabilityValue('sproutHumidifierCapability', "auto").catch(this.error);
-                if (!this.device.status.enabled)
-                    this.setCapabilityValue('sproutHumidifierCapability', "off").catch(this.error);
+        const status = this.device?.status;
+        if (!status || !this.getAvailable()) return;
+
+        const mode = status.enabled ? status.mode : "off";
+        const {dryingState, dryingRemaining, automaticDrying, wickFilterLife, hepaFilterLife} = status;
+        await this.setCapabilityIfPresent("onoff", status.enabled);
+        if (mode === "off" || SproutHumidifierApi.hasMode(mode)) {
+            await this.setCapabilityIfPresent("sproutHumidifierCapability", mode);
+        }
+        await this.setCapabilityIfPresent("display_toggle", status.indicator_light_switch);
+        if (automaticDrying !== undefined) await this.setCapabilityIfPresent("sprout_automatic_drying", automaticDrying);
+        if (wickFilterLife !== undefined) await this.setCapabilityIfPresent("measure_filter_life", wickFilterLife);
+        if (hepaFilterLife !== undefined) await this.setCapabilityIfPresent("measure_hepa_filter_life", hepaFilterLife);
+        if (dryingState === "off") {
+            await this.setCapabilityIfPresent("measure_drying_remaining", 0);
+        } else if (dryingRemaining !== undefined) {
+            await this.setCapabilityIfPresent("measure_drying_remaining", Math.ceil(dryingRemaining / 60));
+        }
+        if (dryingState !== undefined) {
+            await this.setCapabilityIfPresent("sprout_drying", dryingState !== "off");
+            await this.setCapabilityIfPresent("sprout_drying_status", dryingState);
+            const previousState = this.previousDryingState;
+            this.previousDryingState = dryingState;
+            if (previousState !== undefined && previousState !== dryingState) {
+                await this.homey.flow.getDeviceTriggerCard("sprout_drying_status_changed").trigger(this, {
+                    status: dryingState,
+                }).catch(this.error);
             }
         }
-        this.log("Updating device status!");
+
+        const manualLevel = this.getManualFanLevel();
+        const previousLevel = this.previousManualLevel;
+        this.previousManualLevel = manualLevel;
+        if (manualLevel !== null && previousLevel !== undefined && previousLevel !== manualLevel) {
+            await this.homey.flow.getDeviceTriggerCard("sprout_manual_fan_level_changed").trigger(this, {
+                level: manualLevel,
+            }).catch(this.error);
+        }
     }
 
     async onAdded() {

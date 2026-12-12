@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.spkes.vesync",
-  "version": "1.0.25",
+  "version": "1.0.35",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "brandColor": "#11c8bd",
@@ -590,6 +590,54 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|oasis450s|oasis1000s|sprouthumidifier"
+          }
+        ]
+      },
+      {
+        "id": "sprout_drying_status_changed",
+        "title": {
+          "en": "The drying status changed",
+          "de": "Der Trocknungsstatus hat sich geändert"
+        },
+        "tokens": [
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Drying status",
+              "de": "Trocknungsstatus"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          }
+        ]
+      },
+      {
+        "id": "sprout_manual_fan_level_changed",
+        "title": {
+          "en": "The manual fan level changed",
+          "de": "Die manuelle Lüfterstufe hat sich geändert"
+        },
+        "tokens": [
+          {
+            "name": "level",
+            "type": "number",
+            "title": {
+              "en": "Fan level",
+              "de": "Lüfterstufe"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
           }
         ]
       }
@@ -2395,6 +2443,61 @@
         ]
       },
       {
+        "id": "sprout_set_drying",
+        "title": {
+          "en": "Start or stop wick drying",
+          "de": "Filtertrocknung starten oder stoppen"
+        },
+        "titleFormatted": {
+          "en": "Set wick drying to [[enabled]]",
+          "de": "Filtertrocknung auf [[enabled]] setzen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          },
+          {
+            "type": "checkbox",
+            "name": "enabled",
+            "title": {
+              "en": "On/Off",
+              "de": "An/Aus"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sprout_set_manual_fan_level",
+        "title": {
+          "en": "Set manual fan level",
+          "de": "Manuelle Lüfterstufe setzen"
+        },
+        "titleFormatted": {
+          "en": "Set manual fan level to [[level]]",
+          "de": "Manuelle Lüfterstufe auf [[level]] setzen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          },
+          {
+            "type": "range",
+            "name": "level",
+            "title": {
+              "en": "Fan level",
+              "de": "Lüfterstufe"
+            },
+            "min": 1,
+            "max": 2,
+            "step": 1
+          }
+        ]
+      },
+      {
         "id": "setModeSproutHumidifier",
         "title": {
           "en": "Set mode",
@@ -2570,6 +2673,51 @@
                 }
               }
             ]
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "sprout_is_drying",
+        "title": {
+          "en": "Wick drying is running",
+          "de": "Die Filtertrocknung läuft"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          }
+        ]
+      },
+      {
+        "id": "sprout_manual_fan_level_is",
+        "title": {
+          "en": "The manual fan level is",
+          "de": "Die manuelle Lüfterstufe ist"
+        },
+        "titleFormatted": {
+          "en": "The manual fan level is [[level]]",
+          "de": "Die manuelle Lüfterstufe ist [[level]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sprouthumidifier"
+          },
+          {
+            "type": "range",
+            "name": "level",
+            "title": {
+              "en": "Fan level",
+              "de": "Lüfterstufe"
+            },
+            "min": 1,
+            "max": 2,
+            "step": 1
           }
         ]
       }
@@ -4291,7 +4439,13 @@
         "alarm_water_lacks",
         "fanSpeed0to2",
         "display_toggle",
-        "nightlight_toggle"
+        "nightlight_toggle",
+        "sprout_drying",
+        "sprout_automatic_drying",
+        "sprout_drying_status",
+        "measure_drying_remaining",
+        "measure_filter_life",
+        "measure_hepa_filter_life"
       ],
       "platforms": [
         "local"
@@ -5564,11 +5718,38 @@
       "uiComponent": "sensor",
       "icon": "/assets/capability_icons/time-left.svg"
     },
+    "measure_drying_remaining": {
+      "type": "number",
+      "title": {
+        "en": "Drying time remaining",
+        "de": "Verbleibende Trocknungszeit"
+      },
+      "min": 0,
+      "decimals": 0,
+      "units": "min",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/time-left.svg"
+    },
     "measure_filter_life": {
       "type": "number",
       "title": {
         "en": "Filter life",
         "de": "Filterlebensdauer"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "units": "%",
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/filter_life.svg"
+    },
+    "measure_hepa_filter_life": {
+      "type": "number",
+      "title": {
+        "en": "HEPA filter life",
+        "de": "Lebensdauer des HEPA-Filters"
       },
       "getable": true,
       "setable": false,
@@ -5794,6 +5975,62 @@
       "uiQuickAction": false,
       "uiComponent": "sensor",
       "icon": "/assets/capability_icons/air_quality.svg"
+    },
+    "sprout_automatic_drying": {
+      "type": "boolean",
+      "title": {
+        "en": "Automatic wick drying",
+        "de": "Automatische Filtertrocknung"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capability_icons/filter_life.svg"
+    },
+    "sprout_drying": {
+      "type": "boolean",
+      "title": {
+        "en": "Wick drying",
+        "de": "Filtertrocknung"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capability_icons/filter_life.svg"
+    },
+    "sprout_drying_status": {
+      "type": "enum",
+      "title": {
+        "en": "Drying status",
+        "de": "Trocknungsstatus"
+      },
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "de": "Aus"
+          }
+        },
+        {
+          "id": "running",
+          "title": {
+            "en": "Running",
+            "de": "Läuft"
+          }
+        },
+        {
+          "id": "paused",
+          "title": {
+            "en": "Paused",
+            "de": "Pausiert"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/filter_life.svg"
     },
     "sproutAirCapability": {
       "type": "enum",
