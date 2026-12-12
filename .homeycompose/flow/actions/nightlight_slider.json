@@ -11,7 +11,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=classic300s"
+      "filter": "driver_id=classic300s|neoclassic650s"
     },
     {
       "type": "range",
