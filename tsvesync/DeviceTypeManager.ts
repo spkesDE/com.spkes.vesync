@@ -1,14 +1,17 @@
 import BasicDevice from "./lib/BasicDevice";
+import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
-import {glob} from "glob";
 
 export default class DeviceTypeManager {
 
     private devices: typeof BasicDevice[] = [];
 
     public async loadDevices() {
-        const deviceFiles = glob.sync(path.join(__dirname, 'devices/**/*.{ts,js}').replace(/\\/g,'/'));
+        const directory = path.join(__dirname, 'devices');
+        const deviceFiles = fs.readdirSync(directory, {recursive: true, encoding: 'utf8'})
+            .filter((file) => /\.(ts|js)$/.test(file))
+            .map((file) => path.join(directory, file));
         for (const file of deviceFiles) {
             try {
                 const deviceModule = await import(pathToFileURL(file).href);
