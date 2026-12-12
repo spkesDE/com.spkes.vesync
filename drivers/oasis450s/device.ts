@@ -77,7 +77,7 @@ class Oasis450S extends HumidifierDeviceBase {
                 ...this.getOptimisticFanSpeedUpdates(level),
             ], async () => {
                 if (status.mode === "sleep") {
-                    this.assertCommandSucceeded(await this.device.setHumidityMode(DeviceModes.Humidity));
+                    this.assertCommandSucceeded(await this.device.setHumidityMode(DeviceModes.Manual));
                 }
                 return this.device.setLevel(level);
             });
@@ -85,17 +85,7 @@ class Oasis450S extends HumidifierDeviceBase {
         }
         if (value.startsWith("warm_fan_speed_")) {
             let level = Number(value.replace("warm_fan_speed_", ""));
-            this.device?.setWarmLevel(level).catch(this.error);
-            return;
-        }
-        if (value === "auto") {
-            this.log("Mode: " + value);
-            await this.runCommandWithOptimisticCapability('onoff', true, async () => {
-                if (!status.enabled) {
-                    this.assertCommandSucceeded(await this.device.setSwitch(true));
-                }
-                return this.device.setHumidityMode(DeviceModes.Humidity);
-            });
+            this.assertCommandSucceeded(await this.device.setWarmLevel(level));
             return;
         }
         await super.setMode(value);

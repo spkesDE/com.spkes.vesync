@@ -51,7 +51,7 @@ export default class LV600S extends BasicHumidifier {
     }
 
     public async setWarmLevel(payload: number): Promise<IApiResponse<any>> {
-        if (!LV600S.hasWarmLevel(payload)) return Promise.reject('Invalid warm level');
+        if (!LV600S.hasWarmLevel(payload)) return Promise.reject(new Error('Invalid warm level'));
         if (this.usesModernApi()) {
             return await this.post('setLevel', {
                 levelIdx: 0,
@@ -60,7 +60,7 @@ export default class LV600S extends BasicHumidifier {
                 warmLevel: payload
             });
         }
-        return await this.post('setLevel', {
+        return await this.post('setVirtualLevel', {
             id: 0,
             level: payload,
             type: 'warm'
