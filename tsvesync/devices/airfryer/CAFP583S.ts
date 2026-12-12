@@ -110,8 +110,10 @@ export default class CAFP583S extends BasicAirFryer {
             throw new Error('Missing cook configuration');
         }
 
+        // The US app sends accountID, but the EU model rejects it and needs accountId
+        const accountKey = this.device.deviceType === 'CAF-P583S-KUS' ? 'accountID' : 'accountId';
         return this.post('startCook', {
-            accountId: String(payload.accountId),
+            [accountKey]: String(payload.accountId),
             hasWarm: false,
             mode: config.mode,
             readyStart: false,
