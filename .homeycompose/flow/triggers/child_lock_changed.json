@@ -18,7 +18,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s|pedestalfan|vitalpet|vitalpetpro|core300smaxaq|eleva500x"
+      "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s|pedestalfan|vitalpet|vitalpetpro|core300smaxaq|eleva500x|corebreeze382s"
     }
   ]
 }

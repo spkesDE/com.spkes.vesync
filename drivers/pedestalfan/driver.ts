@@ -43,7 +43,7 @@ class PedestalFanDriver extends Homey.Driver {
             let devices = await veSync.getDevices();
             let devicesList: any = [];
             devices.filter(d => {
-                return d instanceof PedestalFan;
+                return PedestalFan.hasModel(d.device.deviceType);
             })
                 .forEach((d) => {
                     if (d instanceof PedestalFan) {
