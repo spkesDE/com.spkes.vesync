@@ -13,6 +13,8 @@ export default class Superior6000S extends BasicHumidifier {
     static modes = [DeviceModes.Auto, DeviceModes.Sleep, DeviceModes.Manual, DeviceModes.Humidity];
     // Modes that have a different name in the VeSync API
     static workModes: Record<string, string> = {[DeviceModes.Auto]: 'autoPro'};
+    // getHumidifierStatus lags behind on some models, the device list is newer there
+    static usesDeviceListStatus = false;
 
     public async getHumidifierStatus(): Promise<IApiResponse<any>> {
         const status = await this.post<any>('getHumidifierStatus', {});
@@ -20,7 +22,10 @@ export default class Superior6000S extends BasicHumidifier {
             return status;
         }
 
-        const rawStatus = {...status.result?.result, ...await this.getDeviceListStatus()};
+        const rawStatus = {
+            ...status.result?.result,
+            ...(this.getClass().usesDeviceListStatus ? await this.getDeviceListStatus() : {})
+        };
         const mode = Object.entries(this.getWorkModes()).find(([, workMode]) => workMode === rawStatus.workMode)?.[0];
         this.status = this.normalizeHumidifierStatus({...rawStatus, workMode: mode ?? rawStatus.workMode});
 
@@ -105,6 +110,10 @@ export default class Superior6000S extends BasicHumidifier {
     }
 
     private getWorkModes(): Record<string, string> {
-        return (this.constructor as typeof Superior6000S).workModes;
+        return this.getClass().workModes;
+    }
+
+    private getClass(): typeof Superior6000S {
+        return this.constructor as typeof Superior6000S;
     }
 }

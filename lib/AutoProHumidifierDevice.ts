@@ -57,7 +57,9 @@ export default abstract class AutoProHumidifierDevice extends HumidifierDeviceBa
         if (!status || !this.getAvailable()) return;
 
         await this.setCapabilityIfPresent("onoff", status.enabled);
-        await this.setCapabilityIfPresent("humidifierMode", status.enabled ? status.mode : "off");
+        // The Superior 6000S has a second automatic mode named humidity
+        const mode = status.mode === DeviceModes.Humidity ? DeviceModes.Auto : status.mode;
+        await this.setCapabilityIfPresent("humidifierMode", status.enabled ? mode : "off");
         await this.setCapabilityIfPresent("display_toggle", status.indicator_light_switch);
     }
 }

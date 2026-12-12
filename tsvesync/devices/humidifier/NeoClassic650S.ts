@@ -5,6 +5,7 @@ import Superior6000S from "./Superior6000S";
 
 export default class NeoClassic650S extends Superior6000S {
     static deviceModels = ['LUH-N651S-WUS', 'LUH-N651S-WEU'];
+    static usesDeviceListStatus = true;
     static methods = ['getHumidifierStatus', 'setSwitch', 'setVirtualLevel', 'setTargetHumidity', 'setHumidityMode', 'setDisplay', 'setLightStatus'];
     static levels = [1, 2, 3, 4, 5];
     static modes = [DeviceModes.Auto, DeviceModes.Sleep, DeviceModes.Manual];
