@@ -11,7 +11,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis1000s|oasis450s|sprouthumidifier|superiorstudio450s"
+      "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis1000s|oasis450s|sprouthumidifier|superior6000s|superiorstudio450s"
     },
     {
       "type": "range",

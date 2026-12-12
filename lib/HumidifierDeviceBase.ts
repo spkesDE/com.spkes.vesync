@@ -3,9 +3,9 @@ import VeSyncApp from "../app";
 import BasicHumidifier from "../tsvesync/lib/BasicHumidifier";
 import DeviceModes from "../tsvesync/enum/DeviceModes";
 import { getErrorMessage } from "./utils/error";
-import HomeyDeviceBase from "./HomeyDeviceBase";
+import ModeDeviceBase from "./ModeDeviceBase";
 
-export default class HumidifierDeviceBase extends HomeyDeviceBase {
+export default class HumidifierDeviceBase extends ModeDeviceBase {
     device!: BasicHumidifier;
     private lastKnownFlowMode: string | null = null;
     private lastKnownWaterLacks: boolean | null = null;
@@ -22,12 +22,12 @@ export default class HumidifierDeviceBase extends HomeyDeviceBase {
     private registerCapabilityListeners(): void {
         if (this.hasCapability("display_toggle"))
             this.registerCapabilityListener("display_toggle", async (value) => {
-                await this.device.setDisplay(value).catch(this.error);
+                await this.runCommandWithOptimisticCapability('display_toggle', value, () => this.device.setDisplay(value));
                 this.log(`Display: ${value}`);
             });
         if (this.hasCapability("nightlight_toggle"))
             this.registerCapabilityListener("nightlight_toggle", async (value) => {
-                await this.device.setNightLightBrightness(value ? 50 : 0).catch(this.error);
+                await this.runCommandWithOptimisticCapability('nightlight_toggle', value, () => this.device.setNightLightBrightness(value ? 50 : 0));
                 this.log(`Night Light: ${value}`);
             });
     }
@@ -176,7 +176,8 @@ export default class HumidifierDeviceBase extends HomeyDeviceBase {
         this.lastKnownWaterLacks = waterLacks;
 
 
-        // Nightlight state
+        // Display and nightlight state
+        await this.setCapabilityIfPresent('display_toggle', status.result.result.indicator_light_switch);
         await this.setCapabilityIfPresent('nightlight_toggle', status.result.result.night_light_brightness > 0);
 
         // Update target humidity setting
@@ -213,27 +214,7 @@ export default class HumidifierDeviceBase extends HomeyDeviceBase {
 
     async onSettings(settings: { oldSettings: any, newSettings: any, changedKeys: string[] }): Promise<string | void> {
         if (settings.changedKeys.includes("humidity"))
-            await this.device.setTargetHumidity(settings.newSettings.humidity ?? 45).catch(this.error);
-    }
-
-    private getFlowMode(): string | null {
-        if (!this.device?.status) {
-            return null;
-        }
-        if (!this.device.status.enabled) {
-            return "off";
-        }
-
-        switch (this.device.status.mode) {
-            case DeviceModes.Auto:
-            case DeviceModes.Manual:
-            case DeviceModes.Sleep:
-                return this.device.status.mode;
-            case DeviceModes.Humidity:
-                return "auto";
-            default:
-                return typeof this.device.status.mode === "string" ? this.device.status.mode : null;
-        }
+            this.assertCommandSucceeded(await this.device.setTargetHumidity(settings.newSettings.humidity ?? 45));
     }
 
     private formatFlowMode(mode: string): string {

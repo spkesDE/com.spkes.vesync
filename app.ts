@@ -143,13 +143,15 @@ export default class VeSyncApp extends Homey.App {
             }
 
             const device = (args.device as any).device as BasicHumidifier;
-            await device.setTargetHumidity(targetHumidity);
+            (args.device as any).assertCommandSucceeded(await device.setTargetHumidity(targetHumidity));
             await (args.device as any).updateDevice();
             return true;
         });
 
         this.homey.flow.getActionCard("set_humidifier_mode").registerRunListener((args) =>
             args.device.triggerCapabilityListener("humidifierMode", args.mode));
+        this.homey.flow.getActionCard("set_purifier_mode").registerRunListener((args) =>
+            args.device.triggerCapabilityListener("purifierMode", args.mode));
 
         /***********/
         /* Display */
@@ -162,13 +164,13 @@ export default class VeSyncApp extends Homey.App {
         /**************/
         this.homey.flow.getActionCard("nightlight").registerRunListener(async (args) => {
             const device = args.device.device as BasicPurifier;
-            await device.setNightLight(args.level);
+            args.device.assertCommandSucceeded(await device.setNightLight(args.level));
             await args.device.setCapabilityValue("nightlight_toggle", args.level !== "off");
             return true;
         });
         this.homey.flow.getActionCard("nightlight_slider").registerRunListener(async (args) => {
             const device = args.device.device as BasicHumidifier;
-            await device.setNightLightBrightness(args.brightness);
+            args.device.assertCommandSucceeded(await device.setNightLightBrightness(args.brightness));
             await args.device.setCapabilityValue("nightlight_toggle", args.brightness > 0);
             return true;
         });

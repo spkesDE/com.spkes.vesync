@@ -1,5 +1,6 @@
 import ApiHelper from "./ApiHelper";
 import {ApiCalls} from "../enum/ApiCalls";
+import {BodyTypes} from "../enum/BodyTypes";
 import IApiResponse from "../models/IApiResponse";
 import DeviceModes from "../enum/DeviceModes";
 import {IDevice} from "../models/IDevice";
@@ -97,6 +98,24 @@ export default class BasicDevice {
         };
 
         return ApiHelper.callApi(this.api, ApiCalls.BYPASS_V2, type, requestPayload);
+    }
+
+    /** Sends a request to the older device API at /cloud/v1/deviceManaged/{endpoint}. */
+    protected async postV1<T>(endpoint: string, data: Record<string, unknown> = {}): Promise<IApiResponse<T>> {
+        if (!this.hasMethod(endpoint)) {
+            throw new Error(`Invalid method: ${endpoint}`);
+        }
+
+        return ApiHelper.callApi(this.api, `/cloud/v1/deviceManaged/${endpoint}`, 'post', {
+            ...ApiHelper.requestBody(this.api, BodyTypes.BYPASS),
+            cid: this.device.cid,
+            uuid: this.device.uuid,
+            configModule: this.device.configModule,
+            configModel: this.device.configModule,
+            deviceId: this.device.cid,
+            method: endpoint,
+            ...data,
+        });
     }
 
     protected getPayloadExtras(): Record<string, unknown> {

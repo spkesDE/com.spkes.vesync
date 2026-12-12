@@ -3,8 +3,10 @@ import IApiResponse from "../../models/IApiResponse";
 import IGetHumidifierStatus from "../../models/humidifier/IGetHumidifierStatus";
 import Superior6000S from "./Superior6000S";
 
+/** NeoClassic 650S, 450S (N451S) and Max (N611S), they share one protocol. */
 export default class NeoClassic650S extends Superior6000S {
-    static deviceModels = ['LUH-N651S-WUS', 'LUH-N651S-WEU'];
+    static deviceModels = ['LUH-N651S-WUS', 'LUH-N651S-WEU', 'LUH-N451S-WUS', 'LUH-N451S-WEU', 'LUH-N611S-WUSR'];
+    static usesDeviceListStatus = true;
     static methods = ['getHumidifierStatus', 'setSwitch', 'setVirtualLevel', 'setTargetHumidity', 'setHumidityMode', 'setDisplay', 'setLightStatus'];
     static levels = [1, 2, 3, 4, 5];
     static modes = [DeviceModes.Auto, DeviceModes.Sleep, DeviceModes.Manual];

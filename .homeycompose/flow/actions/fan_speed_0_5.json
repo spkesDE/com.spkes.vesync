@@ -11,7 +11,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=core300s|neoclassic650s"
+      "filter": "driver_id=core300s|neoclassic650s|corebreeze382s"
     },
     {
       "type": "dropdown",

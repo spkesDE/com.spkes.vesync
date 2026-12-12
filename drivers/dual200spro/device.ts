@@ -13,24 +13,7 @@ class Dual200SPro extends HumidifierDeviceBase {
     async onInit() {
         await Promise.all(this.capabilitiesAddition.map((capability) => this.checkForCapability(capability)));
         await super.onInit();
-        this.registerCapabilityListener("onoff", async (value) => {
-            if (!value) await this.setCapabilityValue("dual200sProCapability", "off");
-            await this.setMode(value ? "on" : "off");
-            await this.updateDevice();
-        });
-        this.registerCapabilityListener("dual200sProCapability", async (value) => {
-            if (value === "off") await this.setCapabilityValue("onoff", false);
-            else await this.setCapabilityValue("onoff", true);
-            await this.setMode(value);
-        });
-        this.registerCapabilityListener("fanSpeed0to3", async (value) => {
-            if (value === 0) await this.triggerCapabilityListener("onoff", false);
-            else {
-                await this.setCapabilityValue("onoff", true);
-                await this.setCapabilityValue("dual200sProCapability", "manual");
-                await this.setMode("fan_speed_" + value);
-            }
-        });
+        this.registerModeListeners("dual200sProCapability", "fanSpeed0to3");
 
         this.log('Dual200SPro has been initialized');
     }
@@ -47,16 +30,7 @@ class Dual200SPro extends HumidifierDeviceBase {
         await super.updateDevice();
         if (this.device.status && this.getAvailable()) {
             await this.setCapabilityIfPresent('onoff', this.device.status.enabled);
-            if (this.hasCapability("dual200sProCapability")) {
-                if (this.device.status.mode === "manual")
-                    this.setCapabilityValue('dual200sProCapability', "manual").catch(this.error);
-                if (this.device.status.mode === "sleep")
-                    this.setCapabilityValue('dual200sProCapability', "sleep").catch(this.error);
-                if (this.device.status.mode === "auto")
-                    this.setCapabilityValue('dual200sProCapability', "auto").catch(this.error);
-                if (!this.device.status.enabled)
-                    this.setCapabilityValue('dual200sProCapability', "off").catch(this.error);
-            }
+            await this.updateModeCapability("dual200sProCapability");
         }
         this.log("Updating device status!");
     }

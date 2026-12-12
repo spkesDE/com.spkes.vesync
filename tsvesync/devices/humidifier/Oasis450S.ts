@@ -7,12 +7,12 @@ export default class Oasis450S extends BasicHumidifier {
     static methods = ['getHumidifierStatus', 'setAutomaticStop', 'setSwitch', 'setVirtualLevel', 'setTargetHumidity', 'setHumidityMode', 'setDisplay', 'setLevel'];
     static features = ['warm_mist'];
     static levels = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-    static modes = [DeviceModes.Humidity, DeviceModes.Sleep, DeviceModes.Manual];
+    static modes = [DeviceModes.Auto, DeviceModes.Sleep, DeviceModes.Manual];
     static warm_levels = [0, 1, 2, 3];
 
     public async setWarmLevel(payload: number): Promise<IApiResponse<any>> {
-        if (!Oasis450S.hasWarmLevel(payload)) return Promise.reject('Invalid warm level');
-        return await this.post('setLevel', {
+        if (!Oasis450S.hasWarmLevel(payload)) return Promise.reject(new Error('Invalid warm level'));
+        return await this.post('setVirtualLevel', {
             id: 0,
             level: payload,
             type: 'warm'

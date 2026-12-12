@@ -3,6 +3,8 @@ import type BasicDevice from "../tsvesync/lib/BasicDevice";
 import type VeSync from "../tsvesync/VeSync";
 import {getErrorMessage} from "./utils/error";
 
+const DEVICE_IS_OFF_CODE = 11005000;
+
 type CapabilityValue = string | number | boolean;
 type ApiCommandResponse = {
     code?: number;
@@ -22,6 +24,7 @@ type StoredVeSyncDeviceData = {
     cid?: string;
     macID?: string;
     macId?: string;
+    subDeviceNo?: number;
 };
 
 class HandledDeviceStatusError extends Error {}
@@ -99,7 +102,8 @@ export default class HomeyDeviceBase extends Homey.Device {
         const data = this.getData() as StoredVeSyncDeviceData;
         const physicalUuid = data.uuid ?? data.id;
         const macID = data.macID ?? data.macId;
-        const candidates = devices.filter((storedDevice) => Boolean(storedDevice?.device));
+        const candidates = devices.filter((storedDevice) => Boolean(storedDevice?.device)
+            && (!data.subDeviceNo || storedDevice.device.subDeviceNo === data.subDeviceNo));
 
         const exactMatch = candidates.find(({device}) => {
             if (physicalUuid && device.uuid && device.uuid !== physicalUuid) return false;
@@ -231,9 +235,13 @@ export default class HomeyDeviceBase extends Homey.Device {
      * VeSync bypass commands often return only request/result codes. They are
      * successful when every present code is 0 and the message is request success.
      */
-    protected assertCommandSucceeded(response: ApiCommandResponse | void): void {
+    public assertCommandSucceeded(response: ApiCommandResponse | void): void {
         if (!response) {
             return;
+        }
+
+        if (response.result?.code === DEVICE_IS_OFF_CODE) {
+            throw new Error(this.homey.__("devices.is_off"));
         }
 
         const requestFailed = response.code !== undefined && response.code !== 0;
@@ -241,7 +249,8 @@ export default class HomeyDeviceBase extends Homey.Device {
         const resultFailed = response.result?.code !== undefined && response.result.code !== 0;
 
         if (requestFailed || messageFailed || resultFailed) {
-            throw new Error(`Device command failed: ${response.msg ?? response.code ?? response.result?.code}`);
+            const reason = requestFailed || messageFailed ? response.msg ?? response.code : `code ${response.result?.code}`;
+            throw new Error(`Device command failed: ${reason}`);
         }
     }
 

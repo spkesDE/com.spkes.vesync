@@ -1,0 +1,45 @@
+{
+  "actions": [
+    {
+      "id": "startPresetCAFDC601S",
+      "title": {
+        "en": "Start preset",
+        "de": "Preset starten"
+      },
+      "titleFormatted": {
+        "en": "Start [[preset]]",
+        "de": "Starte [[preset]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "preset",
+          "title": {
+            "en": "Preset"
+          },
+          "values": [
+            {"id": "airfry", "label": {"en": "Air Fry", "de": "Heißluftfrittieren"}},
+            {"id": "roast", "label": {"en": "Roast", "de": "Braten"}},
+            {"id": "broil", "label": {"en": "Broil", "de": "Gratinieren"}},
+            {"id": "frozen", "label": {"en": "Frozen", "de": "Gefrorenes"}},
+            {"id": "reheat", "label": {"en": "Reheat", "de": "Aufwärmen"}},
+            {"id": "bake", "label": {"en": "Bake", "de": "Backen"}},
+            {"id": "dry", "label": {"en": "Dry", "de": "Trocknen"}},
+            {"id": "proof", "label": {"en": "Proof", "de": "Teig gehen lassen"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stopCookCAFDC601S",
+      "title": {
+        "en": "Stop cooking",
+        "de": "Kochen stoppen"
+      },
+      "titleFormatted": {
+        "en": "Stop cooking",
+        "de": "Kochen stoppen"
+      }
+    }
+  ]
+}

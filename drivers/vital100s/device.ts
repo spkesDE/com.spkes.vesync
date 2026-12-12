@@ -16,25 +16,7 @@ class Vital100s extends PurifierDeviceBase {
         await Promise.all(this.capabilitiesAddition.map((capability) => this.checkForCapability(capability)));
         await super.onInit();
 
-        this.registerCapabilityListener("onoff", async (value) => {
-            if (!value) await this.setCapabilityValue("vital100sCapability", "off");
-            await this.setMode(value ? "on" : "off");
-            await this.updateDevice();
-        });
-        this.registerCapabilityListener("vital100sCapability", async (value) => {
-            if (value === "off") await this.setCapabilityValue("onoff", false);
-            else await this.setCapabilityValue("onoff", true);
-            await this.setMode(value);
-        });
-
-        this.registerCapabilityListener("fanSpeed0to4", async (value) => {
-            if (value === 0) await this.triggerCapabilityListener("onoff", false);
-            else {
-                await this.setCapabilityValue("onoff", true);
-                await this.setCapabilityValue("vital100sCapability", "manual");
-                await this.setMode("fan_speed_" + value);
-            }
-        })
+        this.registerModeListeners("vital100sCapability", "fanSpeed0to4");
 
         this.log('Vital100s has been initialized');
     }
@@ -69,19 +51,7 @@ class Vital100s extends PurifierDeviceBase {
         await super.updateDevice();
         if (this.device.status && this.getAvailable()) {
             await this.setCapabilityIfPresent('onoff', this.device.status.enabled);
-            if (this.hasCapability("vital100sCapability")) {
-                if (this.device.status.mode === "manual")
-                    this.setCapabilityValue('vital100sCapability', "manual").catch(this.error);
-                if (this.device.status.mode === "sleep")
-                    this.setCapabilityValue('vital100sCapability', "sleep").catch(this.error);
-                if (this.device.status.mode === "auto")
-                    this.setCapabilityValue('vital100sCapability', "auto").catch(this.error)
-                if (this.device.status.mode === "pet")
-                    this.setCapabilityValue('vital100sCapability', "pet").catch(this.error)
-                if (!this.device.status.enabled)
-                    this.setCapabilityValue('vital100sCapability', "off").catch(this.error);
-            }
-
+            await this.updateModeCapability("vital100sCapability");
         }
         this.log("Updating device status!");
     }

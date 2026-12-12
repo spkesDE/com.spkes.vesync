@@ -16,25 +16,7 @@ class EverestAir extends PurifierDeviceBase {
         await Promise.all(this.capabilitiesAddition.map((capability) => this.checkForCapability(capability)));
         await super.onInit();
 
-        this.registerCapabilityListener("onoff", async (value) => {
-            if (!value) await this.setCapabilityValue("everestAirCapability", "off");
-            await this.setMode(value ? "on" : "off");
-            await this.updateDevice();
-        });
-        this.registerCapabilityListener("everestAirCapability", async (value) => {
-            if (value === "off") await this.setCapabilityValue("onoff", false);
-            else await this.setCapabilityValue("onoff", true);
-            await this.setMode(value);
-        });
-
-        this.registerCapabilityListener("fanSpeed0to4", async (value) => {
-            if (value === 0) await this.triggerCapabilityListener("onoff", false);
-            else {
-                await this.setCapabilityValue("onoff", true);
-                await this.setCapabilityValue("everestAirCapability", "manual");
-                await this.setMode("fan_speed_" + value);
-            }
-        })
+        this.registerModeListeners("everestAirCapability", "fanSpeed0to4");
 
         this.log('Vital100s has been initialized');
     }
@@ -69,19 +51,7 @@ class EverestAir extends PurifierDeviceBase {
         await super.updateDevice();
         if (this.device.status && this.getAvailable()) {
             await this.setCapabilityIfPresent('onoff', this.device.status.enabled);
-            if (this.hasCapability("everestAirCapability")) {
-                if (this.device.status.mode === "manual")
-                    this.setCapabilityValue('everestAirCapability', "manual").catch(this.error);
-                if (this.device.status.mode === "sleep")
-                    this.setCapabilityValue('everestAirCapability', "sleep").catch(this.error);
-                if (this.device.status.mode === "auto")
-                    this.setCapabilityValue('everestAirCapability', "auto").catch(this.error)
-                if (this.device.status.mode === "turbo")
-                    this.setCapabilityValue('everestAirCapability', "turbo").catch(this.error)
-                if (!this.device.status.enabled)
-                    this.setCapabilityValue('everestAirCapability', "off").catch(this.error);
-            }
-
+            await this.updateModeCapability("everestAirCapability");
         }
         this.log("Updating device status!");
     }

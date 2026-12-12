@@ -1,0 +1,12 @@
+[
+  {
+    "$extends": [
+      "pedestal_fan_horizontal_oscillation_left"
+    ]
+  },
+  {
+    "$extends": [
+      "pedestal_fan_horizontal_oscillation_right"
+    ]
+  }
+]

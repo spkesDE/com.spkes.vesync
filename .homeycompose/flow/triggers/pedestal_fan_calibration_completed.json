@@ -8,7 +8,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=pedestalfan"
+      "filter": "driver_id=pedestalfan|corebreeze382s"
     }
   ]
 }

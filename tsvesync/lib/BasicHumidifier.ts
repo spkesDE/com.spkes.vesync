@@ -114,7 +114,14 @@ export default class BasicHumidifier extends BasicDevice {
             automatic_stop_reach_target: this.booleanValue(rawStatus.automatic_stop_reach_target, rawStatus.autoStopState),
             night_light_brightness: this.numberValue(rawStatus.night_light_brightness, rawStatus.nightLight?.brightness, rawStatus.brightness),
             autoStopSwitch: this.booleanValue(rawStatus.autoStopSwitch),
-            indicator_light_switch: this.booleanValue(rawStatus.indicator_light_switch, rawStatus.screenSwitch),
+            // The configuration holds the display setting, the other fields can hold the live state
+            indicator_light_switch: this.booleanValue(
+                configuration.display,
+                configuration.indicator_light_switch,
+                rawStatus.indicator_light_switch,
+                rawStatus.screenSwitch,
+                rawStatus.display
+            ),
             configuration: {
                 ...configuration,
                 auto_target_humidity: targetHumidity

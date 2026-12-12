@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.spkes.vesync",
-  "version": "1.0.35",
+  "version": "1.0.36",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "brandColor": "#11c8bd",
@@ -105,7 +105,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s"
+            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x"
           }
         ]
       },
@@ -157,7 +157,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|turboblaze|cs358|cs158"
           }
         ]
       },
@@ -181,7 +181,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|turboblaze|cs358|cs158"
           }
         ]
       },
@@ -213,7 +213,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|turboblaze|cs358|cs158"
           }
         ]
       },
@@ -227,7 +227,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|turboblaze|cs358|cs158"
           }
         ]
       },
@@ -251,7 +251,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s|pedestalfan"
+            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s|pedestalfan|vitalpet|vitalpetpro|core300smaxaq|eleva500x|corebreeze382s"
           }
         ]
       },
@@ -265,7 +265,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superiorstudio450s|vital100s|vital200s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superior6000s|superiorstudio450s|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x|turboblaze|cs358|cs158|outlet|wallswitch|bulb|aurathermostat|corebreeze382s"
           }
         ]
       },
@@ -279,7 +279,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superiorstudio450s|vital100s|vital200s"
+            "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superior6000s|superiorstudio450s|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x|turboblaze|cs358|cs158|outlet|wallswitch|bulb|aurathermostat|corebreeze382s"
           }
         ]
       },
@@ -315,7 +315,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s"
+            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x"
           },
           {
             "type": "range",
@@ -343,7 +343,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s"
+            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x"
           }
         ]
       },
@@ -379,7 +379,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superiorstudio450s"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superior6000s|superiorstudio450s"
           }
         ]
       },
@@ -393,7 +393,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=pedestalfan"
+            "filter": "driver_id=pedestalfan|corebreeze382s"
           }
         ]
       },
@@ -425,7 +425,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=pedestalfan"
+            "filter": "driver_id=pedestalfan|corebreeze382s"
           }
         ]
       },
@@ -477,7 +477,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s"
+            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x"
           },
           {
             "type": "range",
@@ -525,7 +525,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s"
+            "filter": "driver_id=core200s|core300s|core400s|core600s|everestAir|lv131s|sproutair|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x"
           }
         ]
       },
@@ -561,7 +561,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superiorstudio450s"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superior6000s|superiorstudio450s"
           }
         ]
       },
@@ -575,7 +575,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superiorstudio450s"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superior6000s|superiorstudio450s"
           }
         ]
       },
@@ -589,7 +589,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superiorstudio450s"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis450s|oasis1000s|sprouthumidifier|superior6000s|superiorstudio450s"
           }
         ]
       },
@@ -667,7 +667,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|core200s|core400s|core600s|dual200s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|sprouthumidifier|superiorstudio450s|vital100s|vital200s"
+            "filter": "driver_id=classic200s|classic300s|core200s|core400s|core600s|dual200s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|sprouthumidifier|superior6000s|superiorstudio450s|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x|corebreeze382s"
           },
           {
             "type": "checkbox",
@@ -805,7 +805,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core200s|dual200s|lv131s|lv600s|oasis450s"
+            "filter": "driver_id=core200s|dual200s|lv131s|lv600s|oasis450s|vitalpet|vitalpetpro"
           },
           {
             "type": "dropdown",
@@ -883,7 +883,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core400s|vital200s|vital100s|core600s"
+            "filter": "driver_id=core400s|vital200s|vital100s|core600s|core300smaxaq|eleva500x"
           },
           {
             "type": "dropdown",
@@ -939,7 +939,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=core300s|neoclassic650s"
+            "filter": "driver_id=core300s|neoclassic650s|corebreeze382s"
           },
           {
             "type": "dropdown",
@@ -1002,7 +1002,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=lv600s|classic300s|classic200s|oasis1000s|oasis450s"
+            "filter": "driver_id=lv600s|classic300s|classic200s|oasis1000s|oasis450s|superior6000s"
           },
           {
             "type": "dropdown",
@@ -1174,7 +1174,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=cafdc111saeu|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superiorstudio450s|vital100s|vital200s"
+            "filter": "driver_id=cafdc111saeu|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superior6000s|superiorstudio450s|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x|turboblaze|cs358|cs158|outlet|wallswitch|bulb|aurathermostat|corebreeze382s"
           }
         ],
         "id": "refresh_device_status"
@@ -1192,7 +1192,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=neoclassic650s|superiorstudio450s"
+            "filter": "driver_id=neoclassic650s|superior6000s|superiorstudio450s"
           },
           {
             "type": "dropdown",
@@ -1237,6 +1237,62 @@
       },
       {
         "title": {
+          "en": "Set mode",
+          "de": "Modus setzen"
+        },
+        "titleFormatted": {
+          "en": "Set mode [[mode]]",
+          "de": "Modus auf [[mode]] setzen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vitalpet|vitalpetpro|core300smaxaq|eleva500x"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "de": "Modus"
+            },
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off",
+                  "de": "Aus"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Auto Mode",
+                  "de": "Auto Modus"
+                }
+              },
+              {
+                "id": "sleep",
+                "title": {
+                  "en": "Sleep Mode",
+                  "de": "Sleep Modus"
+                }
+              },
+              {
+                "id": "manual",
+                "title": {
+                  "en": "Manual Mode",
+                  "de": "Manueller Modus"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_purifier_mode"
+      },
+      {
+        "title": {
           "en": "Set target humidity",
           "de": "Zielfeuchtigkeit setzen"
         },
@@ -1248,7 +1304,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis1000s|oasis450s|sprouthumidifier|superiorstudio450s"
+            "filter": "driver_id=classic200s|classic300s|dual200s|dual200spro|lv600s|neoclassic650s|oasis1000s|oasis450s|sprouthumidifier|superior6000s|superiorstudio450s"
           },
           {
             "type": "range",
@@ -2025,6 +2081,249 @@
         ]
       },
       {
+        "id": "setModeCoreBreeze382S",
+        "title": {
+          "en": "Set mode",
+          "de": "Setzte modus"
+        },
+        "titleFormatted": {
+          "en": "Set mode [[mode]]",
+          "de": "Setzte modus [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=corebreeze382s"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off",
+                  "de": "Aus"
+                }
+              },
+              {
+                "id": "advancedSleep",
+                "title": {
+                  "en": "Advanced Sleep",
+                  "de": "Erweitertes Schlafen"
+                }
+              },
+              {
+                "id": "eco",
+                "title": {
+                  "en": "Eco",
+                  "de": "Eco"
+                }
+              },
+              {
+                "id": "turbo",
+                "title": {
+                  "en": "Turbo",
+                  "de": "Turbo"
+                }
+              },
+              {
+                "id": "normal",
+                "title": {
+                  "en": "Normal",
+                  "de": "Normal"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "startPresetCS158",
+        "title": {
+          "en": "Start preset",
+          "de": "Preset starten"
+        },
+        "titleFormatted": {
+          "en": "Start [[preset]]",
+          "de": "Starte [[preset]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cs158"
+          },
+          {
+            "type": "dropdown",
+            "name": "preset",
+            "title": {
+              "en": "Preset"
+            },
+            "values": [
+              {
+                "id": "steak",
+                "label": {
+                  "en": "Steak",
+                  "de": "Steak"
+                }
+              },
+              {
+                "id": "chicken",
+                "label": {
+                  "en": "Chicken",
+                  "de": "Huhn"
+                }
+              },
+              {
+                "id": "seafood",
+                "label": {
+                  "en": "Seafood",
+                  "de": "Meeresfrüchte"
+                }
+              },
+              {
+                "id": "veggies",
+                "label": {
+                  "en": "Vegetables",
+                  "de": "Gemüse"
+                }
+              },
+              {
+                "id": "frozen",
+                "label": {
+                  "en": "Frozen Food",
+                  "de": "Gefrorenes"
+                }
+              },
+              {
+                "id": "french_fries",
+                "label": {
+                  "en": "French Fries",
+                  "de": "Pommes frites"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stopCookCS158",
+        "title": {
+          "en": "Stop cooking",
+          "de": "Kochen stoppen"
+        },
+        "titleFormatted": {
+          "en": "Stop cooking",
+          "de": "Kochen stoppen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cs158"
+          }
+        ]
+      },
+      {
+        "id": "startPresetCS358",
+        "title": {
+          "en": "Start preset",
+          "de": "Preset starten"
+        },
+        "titleFormatted": {
+          "en": "Start [[preset]]",
+          "de": "Starte [[preset]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cs358"
+          },
+          {
+            "type": "dropdown",
+            "name": "preset",
+            "title": {
+              "en": "Preset"
+            },
+            "values": [
+              {
+                "id": "steak",
+                "label": {
+                  "en": "Steak",
+                  "de": "Steak"
+                }
+              },
+              {
+                "id": "chicken",
+                "label": {
+                  "en": "Chicken",
+                  "de": "Huhn"
+                }
+              },
+              {
+                "id": "seafood",
+                "label": {
+                  "en": "Seafood",
+                  "de": "Meeresfrüchte"
+                }
+              },
+              {
+                "id": "frozen",
+                "label": {
+                  "en": "Frozen",
+                  "de": "Gefrorenes"
+                }
+              },
+              {
+                "id": "french_fries",
+                "label": {
+                  "en": "French Fries",
+                  "de": "Pommes frites"
+                }
+              },
+              {
+                "id": "veggies",
+                "label": {
+                  "en": "Vegetables",
+                  "de": "Gemüse"
+                }
+              },
+              {
+                "id": "bake",
+                "label": {
+                  "en": "Bake",
+                  "de": "Backen"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stopCookCS358",
+        "title": {
+          "en": "Stop cooking",
+          "de": "Kochen stoppen"
+        },
+        "titleFormatted": {
+          "en": "Stop cooking",
+          "de": "Kochen stoppen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=cs358"
+          }
+        ]
+      },
+      {
         "id": "setModeDual200s",
         "title": {
           "en": "Set mode",
@@ -2725,6 +3024,107 @@
         ]
       },
       {
+        "id": "startPresetCAFDC601S",
+        "title": {
+          "en": "Start preset",
+          "de": "Preset starten"
+        },
+        "titleFormatted": {
+          "en": "Start [[preset]]",
+          "de": "Starte [[preset]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=turboblaze"
+          },
+          {
+            "type": "dropdown",
+            "name": "preset",
+            "title": {
+              "en": "Preset"
+            },
+            "values": [
+              {
+                "id": "airfry",
+                "label": {
+                  "en": "Air Fry",
+                  "de": "Heißluftfrittieren"
+                }
+              },
+              {
+                "id": "roast",
+                "label": {
+                  "en": "Roast",
+                  "de": "Braten"
+                }
+              },
+              {
+                "id": "broil",
+                "label": {
+                  "en": "Broil",
+                  "de": "Gratinieren"
+                }
+              },
+              {
+                "id": "frozen",
+                "label": {
+                  "en": "Frozen",
+                  "de": "Gefrorenes"
+                }
+              },
+              {
+                "id": "reheat",
+                "label": {
+                  "en": "Reheat",
+                  "de": "Aufwärmen"
+                }
+              },
+              {
+                "id": "bake",
+                "label": {
+                  "en": "Bake",
+                  "de": "Backen"
+                }
+              },
+              {
+                "id": "dry",
+                "label": {
+                  "en": "Dry",
+                  "de": "Trocknen"
+                }
+              },
+              {
+                "id": "proof",
+                "label": {
+                  "en": "Proof",
+                  "de": "Teig gehen lassen"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stopCookCAFDC601S",
+        "title": {
+          "en": "Stop cooking",
+          "de": "Kochen stoppen"
+        },
+        "titleFormatted": {
+          "en": "Stop cooking",
+          "de": "Kochen stoppen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=turboblaze"
+          }
+        ]
+      },
+      {
         "id": "setModeVital100s",
         "title": {
           "en": "Set mode",
@@ -2896,6 +3296,174 @@
     ]
   },
   "drivers": [
+    {
+      "name": {
+        "en": "Aura Thermostat (Experimental)"
+      },
+      "class": "thermostat",
+      "capabilities": [
+        "target_temperature",
+        "measure_temperature",
+        "measure_humidity",
+        "thermostat_mode"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 5,
+          "max": 37,
+          "step": 0.5
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/aurathermostat/assets/images/small.png",
+        "large": "/drivers/aurathermostat/assets/images/large.png",
+        "xlarge": "/drivers/aurathermostat/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "aurathermostat"
+    },
+    {
+      "name": {
+        "en": "Light Bulb (Experimental)",
+        "de": "Glühbirne (Experimentell)"
+      },
+      "class": "light",
+      "capabilities": [
+        "onoff",
+        "dim"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/bulb/assets/images/small.png",
+        "large": "/drivers/bulb/assets/images/large.png",
+        "xlarge": "/drivers/bulb/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "bulb"
+    },
     {
       "name": {
         "en": "Cosori Turbo Tower Air Fryer"
@@ -3546,6 +4114,91 @@
     },
     {
       "name": {
+        "en": "Core 300S MaxAQ (Experimental)"
+      },
+      "class": "airpurifier",
+      "capabilities": [
+        "purifierMode",
+        "fanSpeed0to4",
+        "onoff",
+        "measure_pm25",
+        "alarm_pm25",
+        "measure_filter_life",
+        "alarm_filter_life",
+        "display_toggle"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/core300smaxaq/assets/images/small.png",
+        "large": "/drivers/core300smaxaq/assets/images/large.png",
+        "xlarge": "/drivers/core300smaxaq/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "core300smaxaq"
+    },
+    {
+      "name": {
         "en": "Core400s"
       },
       "class": "airpurifier",
@@ -3713,6 +4366,311 @@
         }
       ],
       "id": "core600s"
+    },
+    {
+      "name": {
+        "en": "CoreBreeze 382S Pedestal Fan (Experimental)",
+        "de": "CoreBreeze 382S Standventilator (Experimentell)"
+      },
+      "class": "fan",
+      "capabilities": [
+        "measure_temperature",
+        "onoff",
+        "display_toggle",
+        "pedestalFanCapability",
+        "oscillation_toggle",
+        "pedestalFanChildLock",
+        "measure_pedestal_fan_oscillation_calibration_progress",
+        "fanSpeed0to5",
+        "mute_toggle"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/corebreeze382s/assets/images/small.png",
+        "large": "/drivers/corebreeze382s/assets/images/large.png",
+        "xlarge": "/drivers/corebreeze382s/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "corebreeze382s",
+      "settings": [
+        {
+          "id": "horizontal_oscillation_left",
+          "type": "number",
+          "label": {
+            "en": "Horizontal left",
+            "de": "Horizontal links"
+          },
+          "value": 0,
+          "min": 0,
+          "max": 90,
+          "units": {
+            "en": "°"
+          }
+        },
+        {
+          "id": "horizontal_oscillation_right",
+          "type": "number",
+          "label": {
+            "en": "Horizontal right",
+            "de": "Horizontal rechts"
+          },
+          "value": 90,
+          "min": 0,
+          "max": 90,
+          "units": {
+            "en": "°"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Cosori Smart Air Fryer CS158 (Experimental)",
+        "de": "Cosori Smart Heißluftfritteuse CS158 (Experimentell)"
+      },
+      "class": "airfryer",
+      "capabilities": [
+        "onoff",
+        "airfryerProgram",
+        "measure_airfryer_remaining_time",
+        "airfryerCookStatus",
+        "measure_airfryer_hold_time",
+        "measure_airfryer_cook_set_time",
+        "target_temperature",
+        "measure_temperature",
+        "measure_airfryer_current_remaining_time"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 75,
+          "max": 205,
+          "step": 1
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/cs158/assets/images/small.png",
+        "large": "/drivers/cs158/assets/images/large.png",
+        "xlarge": "/drivers/cs158/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "cs158"
+    },
+    {
+      "name": {
+        "en": "Cosori Smart Air Fryer CS358 (Experimental)",
+        "de": "Cosori Smart Heißluftfritteuse CS358 (Experimentell)"
+      },
+      "class": "airfryer",
+      "capabilities": [
+        "onoff",
+        "airfryerProgram",
+        "measure_airfryer_remaining_time",
+        "airfryerCookStatus",
+        "measure_airfryer_hold_time",
+        "measure_airfryer_cook_set_time",
+        "target_temperature",
+        "measure_temperature",
+        "measure_airfryer_current_remaining_time"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 75,
+          "max": 205,
+          "step": 1
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/cs358/assets/images/small.png",
+        "large": "/drivers/cs358/assets/images/large.png",
+        "xlarge": "/drivers/cs358/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "cs358"
     },
     {
       "name": {
@@ -3911,6 +4869,91 @@
           }
         }
       ]
+    },
+    {
+      "name": {
+        "en": "Eleva 500X (Experimental)"
+      },
+      "class": "airpurifier",
+      "capabilities": [
+        "purifierMode",
+        "fanSpeed0to4",
+        "onoff",
+        "measure_pm25",
+        "alarm_pm25",
+        "measure_filter_life",
+        "alarm_filter_life",
+        "display_toggle"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/eleva500x/assets/images/small.png",
+        "large": "/drivers/eleva500x/assets/images/large.png",
+        "xlarge": "/drivers/eleva500x/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "eleva500x"
     },
     {
       "name": {
@@ -4267,7 +5310,7 @@
     },
     {
       "name": {
-        "en": "NeoClassic 650S (Experimental)"
+        "en": "NeoClassic 450S / 650S / Max (Experimental)"
       },
       "class": "humidifier",
       "capabilities": [
@@ -4563,6 +5606,85 @@
           }
         }
       ]
+    },
+    {
+      "name": {
+        "en": "Smart Plug (Experimental)",
+        "de": "Smarte Steckdose (Experimentell)"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/outlet/assets/images/small.png",
+        "large": "/drivers/outlet/assets/images/large.png",
+        "xlarge": "/drivers/outlet/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "outlet"
     },
     {
       "name": {
@@ -4901,6 +6023,105 @@
     },
     {
       "name": {
+        "en": "Superior 6000S (Experimental)"
+      },
+      "class": "humidifier",
+      "capabilities": [
+        "humidifierMode",
+        "onoff",
+        "measure_humidity",
+        "alarm_water_lacks",
+        "fanSpeed0to9",
+        "display_toggle"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/superior6000s/assets/images/small.png",
+        "large": "/drivers/superior6000s/assets/images/large.png",
+        "xlarge": "/drivers/superior6000s/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "superior6000s",
+      "settings": [
+        {
+          "id": "humidity",
+          "type": "number",
+          "label": {
+            "en": "Target Humidity",
+            "de": "Zielfeuchtigkeit"
+          },
+          "value": 45,
+          "min": 30,
+          "max": 80,
+          "units": {
+            "en": "%"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
         "en": "Superior Studio 450S (Experimental)"
       },
       "class": "humidifier",
@@ -4997,6 +6218,100 @@
           }
         }
       ]
+    },
+    {
+      "name": {
+        "en": "Cosori TurboBlaze Air Fryer (Experimental)",
+        "de": "Cosori TurboBlaze Heißluftfritteuse (Experimentell)"
+      },
+      "class": "airfryer",
+      "capabilities": [
+        "onoff",
+        "airfryerProgram",
+        "measure_airfryer_remaining_time",
+        "airfryerCookStatus",
+        "measure_airfryer_hold_time",
+        "measure_airfryer_cook_set_time",
+        "target_temperature",
+        "measure_temperature",
+        "measure_airfryer_current_remaining_time"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 30,
+          "max": 232,
+          "step": 1
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/turboblaze/assets/images/small.png",
+        "large": "/drivers/turboblaze/assets/images/large.png",
+        "xlarge": "/drivers/turboblaze/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "turboblaze"
     },
     {
       "name": {
@@ -5167,6 +6482,255 @@
         }
       ],
       "id": "vital200s"
+    },
+    {
+      "name": {
+        "en": "Vital Pet (Experimental)"
+      },
+      "class": "airpurifier",
+      "capabilities": [
+        "purifierMode",
+        "fanSpeed0to3",
+        "onoff",
+        "measure_pm25",
+        "alarm_pm25",
+        "measure_filter_life",
+        "alarm_filter_life",
+        "display_toggle"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/vitalpet/assets/images/small.png",
+        "large": "/drivers/vitalpet/assets/images/large.png",
+        "xlarge": "/drivers/vitalpet/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "vitalpet"
+    },
+    {
+      "name": {
+        "en": "Vital Pet Pro (Experimental)"
+      },
+      "class": "airpurifier",
+      "capabilities": [
+        "purifierMode",
+        "fanSpeed0to3",
+        "onoff",
+        "measure_pm25",
+        "alarm_pm25",
+        "measure_filter_life",
+        "alarm_filter_life",
+        "display_toggle"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/vitalpetpro/assets/images/small.png",
+        "large": "/drivers/vitalpetpro/assets/images/large.png",
+        "xlarge": "/drivers/vitalpetpro/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "vitalpetpro"
+    },
+    {
+      "name": {
+        "en": "Light Switch (Experimental)",
+        "de": "Lichtschalter (Experimentell)"
+      },
+      "class": "light",
+      "capabilities": [
+        "onoff"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/wallswitch/assets/images/small.png",
+        "large": "/drivers/wallswitch/assets/images/large.png",
+        "xlarge": "/drivers/wallswitch/assets/images/xlarge.png"
+      },
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address",
+              "de": "E-Mail adresse"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com",
+              "de": "max@mueller.de"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "de": "Passwort"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "de": "Passwort"
+            }
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "icon.svg",
+            "usernameLabel": {
+              "en": "E-mail address"
+            },
+            "usernamePlaceholder": {
+              "en": "john@doe.com"
+            },
+            "passwordLabel": {
+              "en": "Password"
+            },
+            "passwordPlaceholder": {
+              "en": "Password"
+            }
+          }
+        },
+        {
+          "id": "list_my_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_my_devices"
+          }
+        },
+        {
+          "id": "add_my_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "wallswitch"
     }
   ],
   "capabilities": {
@@ -6486,6 +8050,48 @@
       "uiQuickAction": false,
       "uiComponent": "button",
       "icon": "/assets/capability_icons/oscilate.svg"
+    },
+    "purifierMode": {
+      "type": "enum",
+      "title": {
+        "en": "Mode",
+        "de": "Modus"
+      },
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "de": "Aus"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto Mode",
+            "de": "Auto Modus"
+          }
+        },
+        {
+          "id": "sleep",
+          "title": {
+            "en": "Sleep Mode",
+            "de": "Sleep Modus"
+          }
+        },
+        {
+          "id": "manual",
+          "title": {
+            "en": "Manual Mode",
+            "de": "Manueller Modus"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "uiQuickAction": true,
+      "icon": "/assets/icon.svg"
     },
     "sensor_air_quality": {
       "type": "string",

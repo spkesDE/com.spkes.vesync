@@ -11,7 +11,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=neoclassic650s|superiorstudio450s"
+      "filter": "driver_id=neoclassic650s|superior6000s|superiorstudio450s"
     },
     {
       "type": "dropdown",

@@ -3,9 +3,9 @@ import VeSyncApp from "../app";
 import BasicPurifier from "../tsvesync/lib/BasicPurifier";
 import DeviceModes from "../tsvesync/enum/DeviceModes";
 import {getErrorMessage} from "./utils/error";
-import HomeyDeviceBase from "./HomeyDeviceBase";
+import ModeDeviceBase from "./ModeDeviceBase";
 
-export default class PurifierDeviceBase extends HomeyDeviceBase {
+export default class PurifierDeviceBase extends ModeDeviceBase {
     device!: BasicPurifier;
     private lastKnownFlowMode: string | null = null;
     private lastKnownPm25: number | null = null;
@@ -24,12 +24,12 @@ export default class PurifierDeviceBase extends HomeyDeviceBase {
     private registerCapabilityListeners(): void {
         if (this.hasCapability("display_toggle"))
             this.registerCapabilityListener("display_toggle", async (value) => {
-                await this.device.setDisplay(value).catch(this.error);
+                await this.runCommandWithOptimisticCapability('display_toggle', value, () => this.device.setDisplay(value));
                 this.log(`Display: ${value}`);
             });
         if (this.hasCapability("nightlight_toggle"))
             this.registerCapabilityListener("nightlight_toggle", async (value) => {
-                await this.device.setNightLight(value ? "on" : "off").catch(this.error);
+                await this.runCommandWithOptimisticCapability('nightlight_toggle', value, () => this.device.setNightLight(value ? "on" : "off"));
                 this.log(`Night Light: ${value}`);
             });
     }
@@ -71,6 +71,10 @@ export default class PurifierDeviceBase extends HomeyDeviceBase {
         }
         if (value === "pet") {
             await this.runCommandWithOptimisticCapability('onoff', true, () => this.device.setPurifierMode(DeviceModes.Pet));
+            return;
+        }
+        if (value === "turbo") {
+            await this.runCommandWithOptimisticCapability('onoff', true, () => this.device.setPurifierMode(DeviceModes.Turbo));
             return;
         }
         this.error("Unknown Mode: " + value);
@@ -217,16 +221,6 @@ export default class PurifierDeviceBase extends HomeyDeviceBase {
             }).catch(this.error);
         }
         this.lastKnownFilterLife = filterLife;
-    }
-    private getFlowMode(): string | null {
-        if (!this.device?.status) {
-            return null;
-        }
-        if (!this.device.status.enabled) {
-            return "off";
-        }
-
-        return typeof this.device.status.mode === "string" ? this.device.status.mode : null;
     }
 
     private formatFlowMode(mode: string): string {
