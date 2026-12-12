@@ -1,11 +1,12 @@
 import Homey from "homey";
 import type VeSyncApp from "../app";
-import type BasicHumidifier from "../tsvesync/lib/BasicHumidifier";
+import type BasicDevice from "../tsvesync/lib/BasicDevice";
+import type {IDevice} from "../tsvesync/models/IDevice";
 import {Utils} from "../utils";
 
-/** Homey driver for the humidifiers that share the Superior 6000S API. */
-export default abstract class AutoProHumidifierDriver extends Homey.Driver {
-    protected abstract readonly deviceClass: typeof BasicHumidifier;
+/** Homey driver with the login, pairing and repair that all VeSync devices share. */
+export default abstract class HomeyDriverBase extends Homey.Driver {
+    protected abstract readonly deviceClasses: (typeof BasicDevice)[];
 
     async onInit() {
         this.log(`${this.id} Driver has been initialized`);
@@ -23,16 +24,21 @@ export default abstract class AutoProHumidifierDriver extends Homey.Driver {
         session.setHandler("list_devices", async () => {
             const devices = await veSync.getDevices();
             return devices
-                .filter((device) => device instanceof this.deviceClass)
+                .filter(({device}) => this.deviceClasses.some((deviceClass) => deviceClass.hasModel(device.deviceType)))
                 .map(({device}) => ({
                     name: device.deviceName,
                     data: {
-                        id: device.uuid,
+                        ...this.getDeviceId(device),
                         cid: device.cid,
                         macID: device.macID,
                     },
                 }));
         });
+    }
+
+    /** Outlets with several sockets share one uuid, the socket number makes the id unique. */
+    private getDeviceId({uuid, subDeviceNo}: IDevice) {
+        return subDeviceNo ? {id: `${uuid}:${subDeviceNo}`, uuid, subDeviceNo} : {id: uuid};
     }
 
     async onRepair(session: any, device: any) {

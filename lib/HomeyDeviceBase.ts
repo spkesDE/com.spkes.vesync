@@ -22,6 +22,7 @@ type StoredVeSyncDeviceData = {
     cid?: string;
     macID?: string;
     macId?: string;
+    subDeviceNo?: number;
 };
 
 class HandledDeviceStatusError extends Error {}
@@ -99,7 +100,8 @@ export default class HomeyDeviceBase extends Homey.Device {
         const data = this.getData() as StoredVeSyncDeviceData;
         const physicalUuid = data.uuid ?? data.id;
         const macID = data.macID ?? data.macId;
-        const candidates = devices.filter((storedDevice) => Boolean(storedDevice?.device));
+        const candidates = devices.filter((storedDevice) => Boolean(storedDevice?.device)
+            && (!data.subDeviceNo || storedDevice.device.subDeviceNo === data.subDeviceNo));
 
         const exactMatch = candidates.find(({device}) => {
             if (physicalUuid && device.uuid && device.uuid !== physicalUuid) return false;
