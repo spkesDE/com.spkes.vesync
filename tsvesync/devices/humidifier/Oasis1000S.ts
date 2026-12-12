@@ -41,8 +41,8 @@ export default class Oasis1000S extends BasicHumidifier {
         });
     }
 
-    public async setMistLevel(payload: number): Promise<IApiResponse<any>> {
-        if (!this.hasLevel(payload)) return Promise.reject('Invalid mist level');
+    public async setLevel(payload: number): Promise<IApiResponse<any>> {
+        if (!this.hasLevel(payload)) return Promise.reject(new Error('Invalid level'));
         return await this.post('setVirtualLevel', {
             levelIdx: 0,
             virtualLevel: payload,
