@@ -301,5 +301,8 @@
   },
   "1.0.35": {
     "en": "🐛 Fix login failing with \"login temporary auth code expired\""
+  },
+  "1.0.36": {
+    "en": "Add TwinFry, Superior Studio 450S, NeoClassic 650S and Sprout drying"
   }
 }
