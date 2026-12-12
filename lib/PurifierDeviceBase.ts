@@ -73,6 +73,10 @@ export default class PurifierDeviceBase extends ModeDeviceBase {
             await this.runCommandWithOptimisticCapability('onoff', true, () => this.device.setPurifierMode(DeviceModes.Pet));
             return;
         }
+        if (value === "turbo") {
+            await this.runCommandWithOptimisticCapability('onoff', true, () => this.device.setPurifierMode(DeviceModes.Turbo));
+            return;
+        }
         this.error("Unknown Mode: " + value);
     }
 
