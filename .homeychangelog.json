@@ -304,5 +304,8 @@
   },
   "1.0.36": {
     "en": "Add TwinFry, Superior Studio 450S, NeoClassic 650S and Sprout drying"
+  },
+  "1.0.37": {
+    "en": "Add 13 device types, keep the selected mode and fix humidifier controls"
   }
 }
