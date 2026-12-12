@@ -22,7 +22,7 @@ class Oasis1000S extends HumidifierDeviceBase {
             await this.checkForCapability("nightlight_toggle");
             if (!hadNightlightCapability) {
                 this.registerCapabilityListener("nightlight_toggle", async (value) => {
-                    await this.device.setNightLightBrightness(value ? 50 : 0).catch(this.error);
+                    this.assertCommandSucceeded(await this.device.setNightLightBrightness(value ? 50 : 0));
                     this.log(`Night Light: ${value}`);
                 });
             }

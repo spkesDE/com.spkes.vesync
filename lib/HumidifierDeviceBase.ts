@@ -22,12 +22,12 @@ export default class HumidifierDeviceBase extends HomeyDeviceBase {
     private registerCapabilityListeners(): void {
         if (this.hasCapability("display_toggle"))
             this.registerCapabilityListener("display_toggle", async (value) => {
-                await this.device.setDisplay(value).catch(this.error);
+                this.assertCommandSucceeded(await this.device.setDisplay(value));
                 this.log(`Display: ${value}`);
             });
         if (this.hasCapability("nightlight_toggle"))
             this.registerCapabilityListener("nightlight_toggle", async (value) => {
-                await this.device.setNightLightBrightness(value ? 50 : 0).catch(this.error);
+                this.assertCommandSucceeded(await this.device.setNightLightBrightness(value ? 50 : 0));
                 this.log(`Night Light: ${value}`);
             });
     }

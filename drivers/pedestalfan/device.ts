@@ -40,7 +40,7 @@ class PedestalFan extends TowerFanDeviceBase {
         });
 
         this.registerCapabilityListener("pedestalFanVerticalOscillation", async (value) => {
-            await this.device.setVerticalOscillationSwitch(value).catch(this.error);
+            this.assertCommandSucceeded(await this.device.setVerticalOscillationSwitch(value));
             void this.updateDevice();
         });
 

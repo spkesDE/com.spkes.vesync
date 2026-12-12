@@ -24,12 +24,12 @@ export default class PurifierDeviceBase extends HomeyDeviceBase {
     private registerCapabilityListeners(): void {
         if (this.hasCapability("display_toggle"))
             this.registerCapabilityListener("display_toggle", async (value) => {
-                await this.device.setDisplay(value).catch(this.error);
+                this.assertCommandSucceeded(await this.device.setDisplay(value));
                 this.log(`Display: ${value}`);
             });
         if (this.hasCapability("nightlight_toggle"))
             this.registerCapabilityListener("nightlight_toggle", async (value) => {
-                await this.device.setNightLight(value ? "on" : "off").catch(this.error);
+                this.assertCommandSucceeded(await this.device.setNightLight(value ? "on" : "off"));
                 this.log(`Night Light: ${value}`);
             });
     }

@@ -23,15 +23,15 @@ export default class TowerFanDeviceBase extends HomeyDeviceBase {
         });
 
         if (this.hasCapability("oscillation_toggle")) this.registerCapabilityListener("oscillation_toggle", async (value) => {
-            await this.device.setOscillationSwitch(value).catch(this.error);
+            this.assertCommandSucceeded(await this.device.setOscillationSwitch(value));
         });
 
         if (this.hasCapability("display_toggle")) this.registerCapabilityListener("display_toggle", async (value) => {
-            await this.device.setDisplay(value).catch(this.error);
+            this.assertCommandSucceeded(await this.device.setDisplay(value));
         });
 
         if (this.hasCapability("mute_toggle")) this.registerCapabilityListener("mute_toggle", async (value) => {
-            await this.device.setMuteSwitch(value).catch(this.error);
+            this.assertCommandSucceeded(await this.device.setMuteSwitch(value));
         });
     }
 

@@ -233,7 +233,7 @@ export default class HomeyDeviceBase extends Homey.Device {
      * VeSync bypass commands often return only request/result codes. They are
      * successful when every present code is 0 and the message is request success.
      */
-    protected assertCommandSucceeded(response: ApiCommandResponse | void): void {
+    public assertCommandSucceeded(response: ApiCommandResponse | void): void {
         if (!response) {
             return;
         }
@@ -243,7 +243,8 @@ export default class HomeyDeviceBase extends Homey.Device {
         const resultFailed = response.result?.code !== undefined && response.result.code !== 0;
 
         if (requestFailed || messageFailed || resultFailed) {
-            throw new Error(`Device command failed: ${response.msg ?? response.code ?? response.result?.code}`);
+            const reason = requestFailed || messageFailed ? response.msg ?? response.code : `code ${response.result?.code}`;
+            throw new Error(`Device command failed: ${reason}`);
         }
     }
 

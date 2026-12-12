@@ -88,7 +88,7 @@ class LV600SDevice extends HumidifierDeviceBase {
         }
         if (value.startsWith("warm_fan_speed_")) {
             let level = Number(value.replace("warm_fan_speed_", ""));
-            this.device?.setWarmLevel(level).catch(this.error);
+            this.assertCommandSucceeded(await this.device.setWarmLevel(level));
             return;
         }
         if (value === "auto") {
