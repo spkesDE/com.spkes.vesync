@@ -150,6 +150,8 @@ export default class VeSyncApp extends Homey.App {
 
         this.homey.flow.getActionCard("set_humidifier_mode").registerRunListener((args) =>
             args.device.triggerCapabilityListener("humidifierMode", args.mode));
+        this.homey.flow.getActionCard("set_purifier_mode").registerRunListener((args) =>
+            args.device.triggerCapabilityListener("purifierMode", args.mode));
 
         /***********/
         /* Display */

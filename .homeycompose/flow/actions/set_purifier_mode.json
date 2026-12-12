@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Set mode",
+    "de": "Modus setzen"
+  },
+  "titleFormatted": {
+    "en": "Set mode [[mode]]",
+    "de": "Modus auf [[mode]] setzen"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=vitalpet|vitalpetpro|core300smaxaq|eleva500x"
+    },
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "de": "Modus"
+      },
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "de": "Aus"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto Mode",
+            "de": "Auto Modus"
+          }
+        },
+        {
+          "id": "sleep",
+          "title": {
+            "en": "Sleep Mode",
+            "de": "Sleep Modus"
+          }
+        },
+        {
+          "id": "manual",
+          "title": {
+            "en": "Manual Mode",
+            "de": "Manueller Modus"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superior6000s|superiorstudio450s|vital100s|vital200s|outlet|wallswitch|bulb"
+      "filter": "driver_id=cafdc111saeu|cafp583s|caftf102s|classic200s|classic300s|core200s|core300s|core400s|core600s|dual200s|dual200spro|everestAir|f422s|lv131s|lv600s|neoclassic650s|oasis1000s|oasis450s|pedestalfan|sproutair|sprouthumidifier|superior6000s|superiorstudio450s|vital100s|vital200s|vitalpet|vitalpetpro|core300smaxaq|eleva500x|outlet|wallswitch|bulb"
     }
   ]
 }
