@@ -1,6 +1,6 @@
 {
   "id": "com.spkes.vesync",
-  "version": "1.0.40",
+  "version": "1.0.41",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "brandColor": "#11c8bd",
@@ -19,8 +19,34 @@
     "climate"
   ],
   "tags": {
-    "en": ["vesync", "levoit", "cosori", "etekcity", "air purifier", "humidifier", "air fryer", "fan", "smart plug", "light bulb", "light switch", "thermostat"],
-    "de": ["vesync", "levoit", "cosori", "etekcity", "Luftreiniger", "Luftbefeuchter", "Heißluftfritteuse", "Ventilator", "Steckdose", "Glühbirne", "Lichtschalter", "Thermostat"]
+    "en": [
+      "vesync",
+      "levoit",
+      "cosori",
+      "etekcity",
+      "air purifier",
+      "humidifier",
+      "air fryer",
+      "fan",
+      "smart plug",
+      "light bulb",
+      "light switch",
+      "thermostat"
+    ],
+    "de": [
+      "vesync",
+      "levoit",
+      "cosori",
+      "etekcity",
+      "Luftreiniger",
+      "Luftbefeuchter",
+      "Heißluftfritteuse",
+      "Ventilator",
+      "Steckdose",
+      "Glühbirne",
+      "Lichtschalter",
+      "Thermostat"
+    ]
   },
   "permissions": [],
   "images": {
