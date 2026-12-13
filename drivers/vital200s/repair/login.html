@@ -294,7 +294,7 @@
       boxesElement.classList.add('has-error');
       boxes.forEach((box) => { box.value = ''; });
       boxes[0].focus();
-    } finally {
+      // Stays busy after a success, so the used code is not sent again
       setBusy(codeButton, false);
       updateCode();
     }

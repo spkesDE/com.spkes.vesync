@@ -69,6 +69,8 @@ export default class VeSync {
     private lastReauthentication = 0;
     private reauthenticating = false;
     private twoFactorLogin: ITwoFactorLogin | null = null;
+    // A running code check, so a repeated request with the same code waits for it
+    private twoFactorAttempt: { code: string; result: Promise<boolean> } | null = null;
     /** Called with the new session after a login and with null once VeSync rejected the credentials. */
     onSessionChanged: ((session: IVeSyncSession | null) => void) | null = null;
 
@@ -116,6 +118,13 @@ export default class VeSync {
 
     /** Finishes a login that ended with VeSyncTwoFactorRequiredError, with the code of an authenticator app. */
     public async loginWithTwoFactorCode(code: string): Promise<boolean> {
+        // VeSync accepts a code only once. The login also loads the devices and
+        // can take a while, so a repeated request must not send the code again.
+        if (this.twoFactorAttempt?.code === code) {
+            console.log("The two-factor code is already being checked");
+            return this.twoFactorAttempt.result;
+        }
+
         const pending = this.twoFactorLogin;
         if (!pending) {
             throw new VeSyncLoginError("Login failed: no login waits for a code. Please log in again.");
@@ -125,8 +134,13 @@ export default class VeSync {
         }
         this.throwIfLoginIsTemporarilyLocked(pending.username);
 
-        return this.loginAs(pending.username, pending.hashedPassword,
-            () => this.authenticateWithTwoFactorCode(pending, code));
+        const result = this.loginAs(pending.username, pending.hashedPassword,
+            () => this.authenticateWithTwoFactorCode(pending, code))
+            .finally(() => {
+                if (this.twoFactorAttempt?.result === result) this.twoFactorAttempt = null;
+            });
+        this.twoFactorAttempt = {code, result};
+        return result;
     }
 
     /**
