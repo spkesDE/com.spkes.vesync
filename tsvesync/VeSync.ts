@@ -330,6 +330,8 @@ export default class VeSync {
     public async getDevices(): Promise<BasicDevice[]> {
         if (this.token === "") return [];
         const response = await ApiHelper.callApi<any>(this, ApiCalls.DEVICES, 'post', ApiHelper.requestBody(this, BodyTypes.DEVICE_LIST));
+        // An account without devices gets no list
+        if (response?.code === 0 && response.result?.list == null) response.result = {...response.result, list: []};
         if (!Array.isArray(response?.result?.list)) {
             throw new Error(`Could not load device list: ${response?.msg || "Invalid response from server"}`);
         }
