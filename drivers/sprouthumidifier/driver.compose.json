@@ -1,6 +1,6 @@
 {
   "name": {
-    "en": "Sprout Humidifier (Experimental)"
+    "en": "Sprout Humidifier"
   },
   "class": "humidifier",
   "capabilities": [
