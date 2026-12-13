@@ -3,42 +3,37 @@ import VeSyncApp from "./app";
 import {getErrorMessage} from "./lib/utils/error";
 import {VeSyncTwoFactorRequiredError} from "./tsvesync/VeSync";
 
+/** "two_factor": the login view goes on with the code step. */
+export type LoginResult = "done" | "two_factor";
+
 export class Utils {
-    /**
-     * Pair handlers for the "login" view and the "two_factor" view after it.
-     * The code view only stays open while VeSync waits for a code.
-     */
+    /** Pair handlers for the "login" view: password step, then the code step if VeSync asks for one. */
     static registerPairLogin(driver: Driver, session: any): void {
         const {veSync} = driver.homey.app as VeSyncApp;
         session.setHandler("showView", async (view: string) => {
             if (view === "login" && veSync.isLoggedIn()) await session.nextView();
-            if (view === "two_factor" && !veSync.isTwoFactorPending()) await session.nextView();
         });
         session.setHandler("login", (data: any) => Utils.handleLogin(driver, data));
         session.setHandler("two_factor", (code: unknown) => Utils.handleTwoFactorLogin(driver, code));
     }
 
-    /** Repair handlers for the "login" view and the "two_factor" view after it. */
+    /** Repair handlers for the "login" view. The device reloads once the login is done. */
     static registerRepairLogin(driver: Driver, session: any, device: any): void {
-        const {veSync} = driver.homey.app as VeSyncApp;
-        session.setHandler("showView", async (view: string) => {
-            if (view === "two_factor" && !veSync.isTwoFactorPending()) await session.done();
-        });
         session.setHandler("login", async (data: any) => {
             const result = await Utils.handleRepairLogin(driver, data);
-            if (result && !veSync.isTwoFactorPending()) await device.getDevice();
+            if (result === "done") await device.getDevice();
             return result;
         });
         session.setHandler("two_factor", async (code: unknown) => {
             const result = await Utils.handleTwoFactorLogin(driver, code);
-            if (result) await device.getDevice();
+            await device.getDevice();
             return result;
         });
     }
 
-    static async handleLogin(driver: Driver, data: any): Promise<boolean> {
+    static async handleLogin(driver: Driver, data: any): Promise<LoginResult> {
         let app = driver.homey.app as VeSyncApp;
-        if (app.veSync.isLoggedIn()) return true;
+        if (app.veSync.isLoggedIn()) return "done";
         return Utils.login(driver, data);
     }
 
@@ -47,39 +42,45 @@ export class Utils {
      * is active, so a changed password or account takes effect. If they are
      * rejected, the current session stays untouched.
      */
-    static async handleRepairLogin(driver: Driver, data: any): Promise<boolean> {
+    static async handleRepairLogin(driver: Driver, data: any): Promise<LoginResult> {
         return Utils.login(driver, data);
     }
 
     /**
      * Logs in and saves the credentials. If VeSync asks for a two-factor code,
-     * it returns true without saving, and the "two_factor" view asks for the code.
+     * nothing is saved yet and the result is "two_factor".
      */
-    private static async login(driver: Driver, data: any): Promise<boolean> {
+    private static async login(driver: Driver, data: any): Promise<LoginResult> {
         let app = driver.homey.app as VeSyncApp;
-        const result = await app.veSync.login(data.username, data.password, false).catch(
-            (error: unknown) => {
-                if (error instanceof VeSyncTwoFactorRequiredError) return true;
-                throw new Error(`Could not login - Reason: ${getErrorMessage(error)}`);
-            }
-        );
-        if (!result) throw new Error(`Could not login`);
-        if (!app.veSync.isTwoFactorPending()) Utils.saveCredentials(driver, data.username, app.veSync.password);
-        return result;
+        const username = typeof data?.username === "string" ? data.username.trim() : "";
+        const password = typeof data?.password === "string" ? data.password : "";
+
+        let result: boolean;
+        try {
+            result = await app.veSync.login(username, password, false);
+        } catch (error) {
+            if (error instanceof VeSyncTwoFactorRequiredError) return "two_factor";
+            throw new Error(getErrorMessage(error));
+        }
+        if (!result) throw new Error("Login failed");
+        Utils.saveCredentials(driver, username, app.veSync.password);
+        return "done";
     }
 
-    private static async handleTwoFactorLogin(driver: Driver, code: unknown): Promise<boolean> {
+    private static async handleTwoFactorLogin(driver: Driver, code: unknown): Promise<LoginResult> {
         let app = driver.homey.app as VeSyncApp;
         // Authenticator apps show the code in groups, e.g. "123 456"
         const digits = typeof code === "string" ? code.replace(/\s/g, "") : "";
-        const result = await app.veSync.loginWithTwoFactorCode(digits).catch(
-            (error: unknown) => {
-                throw new Error(`Could not login - Reason: ${getErrorMessage(error)}`);
-            }
-        );
-        if (!result) throw new Error(`Could not login`);
+
+        let result: boolean;
+        try {
+            result = await app.veSync.loginWithTwoFactorCode(digits);
+        } catch (error) {
+            throw new Error(getErrorMessage(error));
+        }
+        if (!result) throw new Error("Login failed");
         Utils.saveCredentials(driver, app.veSync.username, app.veSync.password);
-        return result;
+        return "done";
     }
 
     private static saveCredentials(driver: Driver, username: string, hashedPassword: string): void {

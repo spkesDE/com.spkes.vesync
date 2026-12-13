@@ -15,12 +15,24 @@
     "username": "Username"
   },
   "pair": {
+    "login": {
+      "title": "Log in to VeSync",
+      "subtitle": "With the account of the VeSync app.",
+      "email": "E-mail address",
+      "email_placeholder": "john@doe.com",
+      "password": "Password",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "submit": "Log in",
+      "two_factor_note": "Do you use two-factor authentication? After the password, Homey asks for the code of your authenticator app."
+    },
     "two_factor": {
       "title": "Two-factor authentication",
-      "hint": "Enter the code from your authenticator app.",
-      "code": "Code",
-      "submit": "Log in",
-      "invalid_code": "Enter the 6 to 8 digits of the code."
+      "subtitle": "Enter the 6-digit code of your authenticator app.",
+      "digit": "Digit __number__",
+      "refresh_hint": "The code changes every 30 seconds.",
+      "auto_note": "Homey logs in as soon as all 6 digits are entered.",
+      "submit": "Log in"
     }
   }
 }

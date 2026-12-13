@@ -15,12 +15,24 @@
     "username": "Benutzername"
   },
   "pair": {
+    "login": {
+      "title": "Bei VeSync anmelden",
+      "subtitle": "Mit dem Konto aus der VeSync-App.",
+      "email": "E-Mail-Adresse",
+      "email_placeholder": "max@mustermann.de",
+      "password": "Passwort",
+      "show_password": "Passwort zeigen",
+      "hide_password": "Passwort verbergen",
+      "submit": "Anmelden",
+      "two_factor_note": "Nutzt du die Zwei-Faktor-Anmeldung? Nach dem Passwort fragt Homey nach dem Code aus deiner Authenticator-App."
+    },
     "two_factor": {
       "title": "Zwei-Faktor-Anmeldung",
-      "hint": "Gib den Code aus deiner Authenticator-App ein.",
-      "code": "Code",
-      "submit": "Anmelden",
-      "invalid_code": "Gib die 6 bis 8 Ziffern des Codes ein."
+      "subtitle": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+      "digit": "Ziffer __number__",
+      "refresh_hint": "Der Code wechselt alle 30 Sekunden.",
+      "auto_note": "Sobald alle 6 Ziffern drin sind, meldet sich Homey von selbst an.",
+      "submit": "Anmelden"
     }
   }
 }
