@@ -80,6 +80,11 @@ export default class BasicAirFryer extends BasicDevice {
         return airFryerClass.defaultMode ?? this.getSupportedModes()[0] ?? BasicAirFryer.defaultMode;
     }
 
+    // Allowed cook temperature of a program in the current temperature unit, undefined when not known
+    public getCookTempRange(mode: string): { min: number; max: number } | undefined {
+        return undefined;
+    }
+
     public hasRecipeMode(mode: string): boolean {
         return this.getRecipeMeta(mode) !== undefined;
     }
