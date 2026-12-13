@@ -310,5 +310,8 @@
   },
   "1.0.38": {
     "en": "New image for the light bulb"
+  },
+  "1.0.39": {
+    "en": "Fix the Sprout night light and filter names"
   }
 }
