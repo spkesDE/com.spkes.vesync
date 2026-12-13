@@ -13,5 +13,23 @@
     "save": "Save Settings",
     "settings": "Settings",
     "username": "Username"
+  },
+  "pair": {
+    "login": {
+      "title": "Log in to VeSync",
+      "subtitle": "With the account of the VeSync app.",
+      "email": "E-mail address",
+      "email_placeholder": "john@doe.com",
+      "password": "Password",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "submit": "Log in"
+    },
+    "two_factor": {
+      "title": "Two-factor authentication",
+      "subtitle": "Enter the 6-digit code of your authenticator app.",
+      "digit": "Digit __number__",
+      "submit": "Log in"
+    }
   }
 }

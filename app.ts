@@ -35,7 +35,7 @@ export default class VeSyncApp extends Homey.App {
             retryCondition: (error) => {
                 // Never retry login calls: repeated failed attempts can get the VeSync account locked
                 const url = error.config?.url ?? "";
-                if (url.includes(ApiCalls.LOGIN_authByPWDOrOTM) || url.includes(ApiCalls.LOGIN_TOKEN_EXCHANGE) || url.includes(ApiCalls.LOGIN_LEGACY)) return false;
+                if (url.includes(ApiCalls.LOGIN_authByPWDOrOTM) || url.includes(ApiCalls.LOGIN_TWO_FACTOR) || url.includes(ApiCalls.LOGIN_TOKEN_EXCHANGE) || url.includes(ApiCalls.LOGIN_LEGACY)) return false;
                 // Retry network errors/timeouts, rate limiting and server errors, but not other client errors
                 const status = error.response?.status;
                 return status === undefined || status === 429 || status >= 500;

@@ -1,10 +1,7 @@
-Integrate your Levoit air purifiers and humidifiers with your Homey Pro using VeSync.
-With VeSync, you can easily control and monitor your devices from anywhere using the Homey Pro app.
+Control your VeSync devices from Homey: Levoit air purifiers, humidifiers and fans, Cosori air fryers, and Etekcity smart plugs, light switches and light bulbs.
 
-Make sure to disable two-factor authentication in the VeSync app before setting up the integration.
-It's currently not supported.
+See the air quality, humidity and filter life, switch modes and fan levels, and start or stop air fryer programs. Use them in flows to automate your devices together with the rest of your smart home.
 
-Check air quality and humidity levels in your home, and create automations to turn your devices on or off based on other smart home triggers.
+Devices marked as experimental are new. They work in tests, but are not yet confirmed on real devices. Feedback and diagnostic reports are very welcome.
 
-VeSync Homey Pro integration is compatible with a range of Levoit devices and is easy to set up.
-Simplify your smart home experience with VeSync Homey Pro integration today.
+Two-factor authentication with an authenticator app is supported. Homey asks for the code when you add or repair a device. When VeSync ends the login, the devices become unavailable: use the repair function and enter a new code. Codes by email are not supported.

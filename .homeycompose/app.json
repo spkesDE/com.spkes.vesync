@@ -11,11 +11,17 @@
     "en": "VeSync"
   },
   "description": {
-    "en": "Experience cleaner air, experience a better life."
+    "en": "Control your Levoit, Cosori and Etekcity devices",
+    "de": "Steuere deine Levoit-, Cosori- und Etekcity-Geräte"
   },
   "category": [
-    "appliances"
+    "appliances",
+    "climate"
   ],
+  "tags": {
+    "en": ["vesync", "levoit", "cosori", "etekcity", "air purifier", "humidifier", "air fryer", "fan", "smart plug", "light bulb", "light switch", "thermostat"],
+    "de": ["vesync", "levoit", "cosori", "etekcity", "Luftreiniger", "Luftbefeuchter", "Heißluftfritteuse", "Ventilator", "Steckdose", "Glühbirne", "Lichtschalter", "Thermostat"]
+  },
   "permissions": [],
   "images": {
     "small": "/assets/images/small.png",

@@ -20,18 +20,7 @@ class Classic300sDriver extends Homey.Driver {
      * Params: session – Bi-directional socket for communication with the front-end
      */
     async onPair(session: any) {
-        //Skip login if there is valid session
-        session.setHandler('showView', async (data :any) => {
-            if (data === 'login') {
-                // @ts-ignore
-                if (this.homey.app.veSync.isLoggedIn()) await session.nextView();
-            }
-        });
-
-        //Handle Login
-        session.setHandler("login", async (data:any) => {
-            return await Utils.handleLogin(this, data);
-        });
+        Utils.registerPairLogin(this, session);
 
         //Get devices
         session.setHandler("list_devices", async () => {
@@ -59,12 +48,7 @@ class Classic300sDriver extends Homey.Driver {
 
     // noinspection JSUnusedGlobalSymbols
     async onRepair(session: any, device: any) {
-        session.setHandler("login", async (data:any) => {
-            let result = await Utils.handleRepairLogin(this, data);
-            if(result) await device.getDevice();
-            return result;
-        });
-
+        Utils.registerRepairLogin(this, session, device);
     }
 
 }

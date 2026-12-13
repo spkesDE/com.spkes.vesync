@@ -17,16 +17,7 @@ class CAFDC111SAEUDriver extends Homey.Driver {
     }
 
     async onPair(session: any) {
-        session.setHandler('showView', async (data: any) => {
-            if (data === 'login') {
-                // @ts-ignore
-                if (this.homey.app.veSync.isLoggedIn()) await session.nextView();
-            }
-        });
-
-        session.setHandler("login", async (data: any) => {
-            return await Utils.handleLogin(this, data);
-        });
+        Utils.registerPairLogin(this, session);
 
         session.setHandler("list_devices", async () => {
             // @ts-ignore
@@ -57,11 +48,7 @@ class CAFDC111SAEUDriver extends Homey.Driver {
     }
 
     async onRepair(session: any, device: any) {
-        session.setHandler("login", async (data: any) => {
-            const result = await Utils.handleRepairLogin(this, data);
-            if (result) await device.getDevice();
-            return result;
-        });
+        Utils.registerRepairLogin(this, session, device);
     }
 }
 
