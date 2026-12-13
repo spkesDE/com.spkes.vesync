@@ -23,6 +23,7 @@ export default class SproutHumidifier extends BasicHumidifier {
     static modes = [DeviceModes.Auto, DeviceModes.Sleep, DeviceModes.Manual];
 
     declare status: SproutHumidifierStatus | null;
+    private lastNightLightBrightness = 50;
 
     public async getHumidifierStatus(): Promise<IApiResponse<SproutHumidifierStatus>> {
         const status = await this.post<any>('getHumidifierStatus', {});
@@ -38,6 +39,8 @@ export default class SproutHumidifier extends BasicHumidifier {
         const dryingState = this.readInteger(drying?.dryingState, 2);
         const nightLightSwitch = this.readSwitch(rawStatus.nightLight?.nightLightSwitch);
         const manualFanLevel = this.hasLevel(normalized.virtual_mist_level) ? normalized.virtual_mist_level : undefined;
+
+        this.lastNightLightBrightness = normalized.night_light_brightness || this.lastNightLightBrightness;
 
         this.status = {
             ...normalized,
@@ -114,7 +117,8 @@ export default class SproutHumidifier extends BasicHumidifier {
     public async setNightLightBrightness(payload: number): Promise<IApiResponse<any>> {
         if (payload < 0 || payload > 100) return Promise.reject(new Error('Brightness must be between 0 and 100'));
         return await this.post('setLightStatus', {
-            brightness: payload,
+            // The device rejects brightness 0, only the switch turns the light off.
+            brightness: payload || this.lastNightLightBrightness,
             colorTemperature: 3500,
             nightLightSwitch: payload > 0 ? 1 : 0
         });
