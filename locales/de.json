@@ -13,5 +13,14 @@
     "save": "Einstellungen speichern",
     "settings": "Einstellungen",
     "username": "Benutzername"
+  },
+  "pair": {
+    "two_factor": {
+      "title": "Zwei-Faktor-Anmeldung",
+      "hint": "Gib den Code aus deiner Authenticator-App ein.",
+      "code": "Code",
+      "submit": "Anmelden",
+      "invalid_code": "Gib die 6 bis 8 Ziffern des Codes ein."
+    }
   }
 }

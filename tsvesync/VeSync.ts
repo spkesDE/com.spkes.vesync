@@ -21,6 +21,16 @@ export interface IUnsupportedDeviceInfo {
 /** VeSync rejected the credentials (as opposed to a network or server problem). */
 export class VeSyncLoginError extends Error { }
 
+/** VeSync accepted the password and asks for a code; finish with loginWithTwoFactorCode. */
+export class VeSyncTwoFactorRequiredError extends VeSyncLoginError { }
+
+/** A login that waits for the two-factor code. */
+interface ITwoFactorLogin {
+    username: string;
+    hashedPassword: string;
+    bizToken: string;
+}
+
 /** Everything needed to keep using a login after a restart. */
 export interface IVeSyncSession {
     token: string;
@@ -33,6 +43,8 @@ export default class VeSync {
 
     private static readonly ACCOUNT_LOCKED_CODE = -11247129;
     private static readonly ACCOUNT_LOCK_BUFFER_IN_SEC = 60;
+    private static readonly TWO_FACTOR_REQUIRED_CODE = -11257129;
+    private static readonly TWO_FACTOR_CODE_PATTERN = /^\d{6,8}$/;
     private static readonly REAUTHENTICATION_COOLDOWN_MS = 1000 * 60 * 5;
 
     static debugMode: boolean = false;
@@ -56,6 +68,7 @@ export default class VeSync {
     private deviceRefresh: Promise<BasicDevice[]> | null = null;
     private lastReauthentication = 0;
     private reauthenticating = false;
+    private twoFactorLogin: ITwoFactorLogin | null = null;
     /** Called with the new session after a login and with null once VeSync rejected the credentials. */
     onSessionChanged: ((session: IVeSyncSession | null) => void) | null = null;
 
@@ -90,13 +103,42 @@ export default class VeSync {
         }
 
         this.throwIfLoginIsTemporarilyLocked(username);
+        this.twoFactorLogin = null;
 
-        // Keep the current credentials if the new ones are rejected, so an
-        // active session and later re-logins keep working
+        const hashedPassword = isHashedPassword ? password : this.hashPassword(password);
+        return this.loginAs(username, hashedPassword, () => this.authenticate(username));
+    }
+
+    /** True while a login waits for the code from loginWithTwoFactorCode. */
+    public isTwoFactorPending(): boolean {
+        return this.twoFactorLogin !== null;
+    }
+
+    /** Finishes a login that ended with VeSyncTwoFactorRequiredError, with the code of an authenticator app. */
+    public async loginWithTwoFactorCode(code: string): Promise<boolean> {
+        const pending = this.twoFactorLogin;
+        if (!pending) {
+            throw new VeSyncLoginError("Login failed: no login waits for a code. Please log in again.");
+        }
+        if (!VeSync.TWO_FACTOR_CODE_PATTERN.test(code)) {
+            throw new VeSyncLoginError("Login failed: the code must have 6 to 8 digits");
+        }
+        this.throwIfLoginIsTemporarilyLocked(pending.username);
+
+        return this.loginAs(pending.username, pending.hashedPassword,
+            () => this.authenticateWithTwoFactorCode(pending, code));
+    }
+
+    /**
+     * Uses the given credentials for the login. If the login fails, the
+     * previous credentials come back, so an active session and later
+     * re-logins keep working.
+     */
+    private async loginAs(username: string, hashedPassword: string, authenticate: () => Promise<boolean>): Promise<boolean> {
         const previousUsername = this.username;
         const previousPassword = this.password;
         this.username = username;
-        this.password = isHashedPassword ? password : this.hashPassword(password);
+        this.password = hashedPassword;
         this.loginTries = 0; // Reset login attempts on new login
 
         const restoreCredentials = () => {
@@ -104,7 +146,7 @@ export default class VeSync {
             this.password = previousPassword;
         };
         try {
-            const success = await this.authenticate(username);
+            const success = await authenticate();
             if (!success) restoreCredentials();
             return success;
         } catch (error) {
@@ -158,6 +200,9 @@ export default class VeSync {
         if (!response) {
             throw new Error("Login failed: no response from server");
         }
+        if (response.code === VeSync.TWO_FACTOR_REQUIRED_CODE) {
+            this.startTwoFactorLogin(username, response.result);
+        }
         if (response.code !== 0) {
             this.rememberAccountLock(username, response);
             throw new VeSyncLoginError(`Login failed: ${this.describeLoginFailure(response)}`);
@@ -177,6 +222,59 @@ export default class VeSync {
             console.error("Legacy login failed: " + getErrorMessage(e));
             return false;
         });
+    }
+
+    /**
+     * The password is correct, but the account uses two-factor authentication.
+     * Keeps the bizToken for loginWithTwoFactorCode. Only codes of an
+     * authenticator app ("otp") are supported.
+     */
+    private startTwoFactorLogin(username: string, result?: Partial<AuthByPWDOrOTMModel>): never {
+        const bizToken = result?.bizToken;
+        if (!bizToken) {
+            throw new VeSyncLoginError("Login failed: VeSync asks for a two-factor code, but sent no login token");
+        }
+        const methods = result?.mfaMethodList;
+        if (Array.isArray(methods) && methods.length > 0 && !methods.includes("otp")) {
+            throw new VeSyncLoginError("Login failed: VeSync asks for a two-factor code. Only codes of an authenticator app are supported.");
+        }
+
+        this.twoFactorLogin = {username, hashedPassword: this.password, bizToken};
+        console.log("VeSync asks for a two-factor code");
+        throw new VeSyncTwoFactorRequiredError("Login failed: VeSync asks for a two-factor code. Please use the repair function and enter the code.");
+    }
+
+    private async authenticateWithTwoFactorCode(pending: ITwoFactorLogin, code: string): Promise<boolean> {
+        const body = {
+            ...ApiHelper.requestBody(this, BodyTypes.LOGIN_TWO_FACTOR),
+            bizToken: pending.bizToken,
+            mfaMethod: 'otp',
+            otpCode: code,
+        };
+        const response = await ApiHelper.callApi<{ authorizeCode?: string }>(
+            this,
+            ApiCalls.LOGIN_TWO_FACTOR,
+            'post',
+            body,
+            {}
+        ).catch((error: unknown) => {
+            console.error("Two-factor login request failed: " + getErrorMessage(error));
+        });
+
+        if (!response) {
+            throw new Error("Login failed: no response from server");
+        }
+        if (response.code !== 0) {
+            this.rememberAccountLock(pending.username, response);
+            throw new VeSyncLoginError(`Login failed: ${this.describeLoginFailure(response)}`);
+        }
+
+        const authorizeCode = response.result?.authorizeCode;
+        if (!authorizeCode) {
+            throw new Error("Login failed: authorizeCode not found in response");
+        }
+        // No legacy login fallback here: it cannot answer the two-factor check
+        return this._exchangeAuthCode(authorizeCode);
     }
 
     /** Login of the old VeSync app versions, used when the auth code exchange fails. */
@@ -205,6 +303,7 @@ export default class VeSync {
         this.loggedIn = true;
         this.loginLockedUntil = 0;
         this.loginLockedUsername = "";
+        this.twoFactorLogin = null;
         this.onSessionChanged?.(this.getSession());
 
         await this.loadDevicesAfterLogin();

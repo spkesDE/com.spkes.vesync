@@ -45,6 +45,10 @@
           "de": "Passwort"
         }
       }
+    },
+    {
+      "id": "two_factor",
+      "$template": "two_factor"
     }
   ],
   "pair": [
@@ -66,6 +70,10 @@
           "en": "Password"
         }
       }
+    },
+    {
+      "id": "two_factor",
+      "$template": "two_factor"
     },
     {
       "id": "list_my_devices",

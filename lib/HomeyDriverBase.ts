@@ -15,11 +15,7 @@ export default abstract class HomeyDriverBase extends Homey.Driver {
     async onPair(session: any) {
         const {veSync} = this.homey.app as VeSyncApp;
 
-        session.setHandler("showView", async (view: string) => {
-            if (view === "login" && veSync.isLoggedIn()) await session.nextView();
-        });
-
-        session.setHandler("login", (data: any) => Utils.handleLogin(this, data));
+        Utils.registerPairLogin(this, session);
 
         session.setHandler("list_devices", async () => {
             const devices = await veSync.getDevices();
@@ -42,10 +38,6 @@ export default abstract class HomeyDriverBase extends Homey.Driver {
     }
 
     async onRepair(session: any, device: any) {
-        session.setHandler("login", async (data: any) => {
-            const result = await Utils.handleRepairLogin(this, data);
-            if (result) await device.getDevice();
-            return result;
-        });
+        Utils.registerRepairLogin(this, session, device);
     }
 }

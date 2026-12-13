@@ -1,0 +1,47 @@
+<header class="homey-header">
+  <h1 class="homey-title" id="title"></h1>
+  <p class="homey-subtitle" id="hint"></p>
+</header>
+
+<form class="homey-form" id="form">
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="code" id="code-label"></label>
+    <input class="homey-form-input" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required />
+  </div>
+  <button class="homey-button-primary-full" id="submit" type="submit"></button>
+</form>
+
+<script type="text/javascript">
+  // Pairing: continue with the device list after the login
+  const finish = () => Homey.nextView();
+
+  const form = document.getElementById('form');
+  const input = document.getElementById('code');
+  const button = document.getElementById('submit');
+
+  document.getElementById('title').textContent = Homey.__('pair.two_factor.title');
+  document.getElementById('hint').textContent = Homey.__('pair.two_factor.hint');
+  document.getElementById('code-label').textContent = Homey.__('pair.two_factor.code');
+  button.textContent = Homey.__('pair.two_factor.submit');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const code = input.value.replace(/\s/g, '');
+    if (!/^\d{6,8}$/.test(code)) {
+      Homey.alert(Homey.__('pair.two_factor.invalid_code'));
+      return;
+    }
+
+    button.disabled = true;
+    Homey.showLoadingOverlay();
+    try {
+      await Homey.emit('two_factor', code);
+      finish();
+    } catch (error) {
+      Homey.alert(error.message || String(error));
+    } finally {
+      Homey.hideLoadingOverlay();
+      button.disabled = false;
+    }
+  });
+</script>

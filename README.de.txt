@@ -4,4 +4,4 @@ Sieh Luftqualität, Luftfeuchtigkeit und Filterlebensdauer, wechsle Modi und Lü
 
 Als experimentell markierte Geräte sind neu. Sie funktionieren in Tests, sind aber noch nicht an echten Geräten bestätigt. Rückmeldungen und Diagnoseberichte sind sehr willkommen.
 
-Die Zwei-Faktor-Anmeldung wird nicht unterstützt. Schalte sie in der VeSync-App aus, während du ein Gerät hinzufügst oder reparierst, und danach wieder ein.
+Die Zwei-Faktor-Anmeldung mit einer Authenticator-App wird unterstützt. Homey fragt nach dem Code, wenn du ein Gerät hinzufügst oder reparierst. Wenn VeSync die Anmeldung beendet, sind die Geräte nicht verfügbar: Verwende die Reparaturfunktion und gib einen neuen Code ein. Codes per E-Mail werden nicht unterstützt.

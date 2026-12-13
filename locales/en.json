@@ -13,5 +13,14 @@
     "save": "Save Settings",
     "settings": "Settings",
     "username": "Username"
+  },
+  "pair": {
+    "two_factor": {
+      "title": "Two-factor authentication",
+      "hint": "Enter the code from your authenticator app.",
+      "code": "Code",
+      "submit": "Log in",
+      "invalid_code": "Enter the 6 to 8 digits of the code."
+    }
   }
 }

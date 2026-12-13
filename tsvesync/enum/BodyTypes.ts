@@ -11,4 +11,5 @@ export const enum BodyTypes {
     DEVICE_STATUS,
     LOGIN_TOKEN_EXCHANGE,
     LOGIN_LEGACY,
+    LOGIN_TWO_FACTOR,
 }
