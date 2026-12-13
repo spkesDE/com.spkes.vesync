@@ -4784,7 +4784,8 @@
     },
     {
       "name": {
-        "en": "Pedestal Fan"
+        "en": "Pedestal Fan 432S",
+        "de": "Standventilator 432S"
       },
       "class": "fan",
       "capabilities": [
