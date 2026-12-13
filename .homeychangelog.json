@@ -322,5 +322,8 @@
   },
   "2.0.0": {
     "en": "Log in with two-factor authentication on a new login screen, many new devices (experimental), Sprout drying and filter life, a mode picker that no longer jumps back and many fixes"
+  },
+  "2.0.1": {
+    "en": "✨ Offer to keep a valid login in the repair"
   }
 }
