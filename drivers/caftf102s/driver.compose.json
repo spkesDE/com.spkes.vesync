@@ -16,6 +16,15 @@
     "measure_airfryer_current_remaining_time"
   ],
   "capabilitiesOptions": {
+    "airfryerProgram": {
+      "values": [
+        {"id": "airfry", "title": {"en": "Air Fry", "de": "Heissluftfrittieren"}},
+        {"id": "roast", "title": {"en": "Roast", "de": "Braten"}},
+        {"id": "bake", "title": {"en": "Bake", "de": "Backen"}},
+        {"id": "grill", "title": {"en": "Grill", "de": "Grillen"}},
+        {"id": "reheat", "title": {"en": "Reheat", "de": "Aufwaermen"}}
+      ]
+    },
     "target_temperature": {
       "min": 55,
       "max": 240,
