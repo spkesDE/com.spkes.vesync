@@ -31,5 +31,13 @@
       "digit": "Ziffer __number__",
       "submit": "Anmelden"
     }
+  },
+  "repair": {
+    "session": {
+      "title": "Bei VeSync angemeldet",
+      "subtitle": "Angemeldet als __username__.",
+      "keep": "Angemeldet bleiben",
+      "relogin": "Neu anmelden"
+    }
   }
 }

@@ -17,8 +17,17 @@ export class Utils {
         session.setHandler("two_factor", (code: unknown) => Utils.handleTwoFactorLogin(driver, code));
     }
 
-    /** Repair handlers for the "login" view. The device reloads once the login is done. */
+    /**
+     * Repair handlers for the "login" view. The device reloads once the login is done.
+     * With a valid login the view first offers to keep it, so no password or code is needed.
+     */
     static registerRepairLogin(driver: Driver, session: any, device: any): void {
+        const {veSync} = driver.homey.app as VeSyncApp;
+        session.setHandler("login_status", async () => veSync.isLoggedIn() ? veSync.username : null);
+        session.setHandler("keep_login", async () => {
+            await device.getDevice();
+            return "done";
+        });
         session.setHandler("login", async (data: any) => {
             const result = await Utils.handleRepairLogin(driver, data);
             if (result === "done") await device.getDevice();

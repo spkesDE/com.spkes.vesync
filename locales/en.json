@@ -31,5 +31,13 @@
       "digit": "Digit __number__",
       "submit": "Log in"
     }
+  },
+  "repair": {
+    "session": {
+      "title": "Signed in to VeSync",
+      "subtitle": "Signed in as __username__.",
+      "keep": "Stay signed in",
+      "relogin": "Sign in again"
+    }
   }
 }
