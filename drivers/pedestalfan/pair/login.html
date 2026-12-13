@@ -36,6 +36,9 @@
 </div>
 
 <script type="text/javascript">
+// In a function: names on the top level of a view script are global, and
+// Homey uses the global $ (jQuery) when it changes the view
+(() => {
   // Pairing: continue with the device list after the login
   const finish = () => Homey.nextView();
 
@@ -308,4 +311,5 @@
     // The button stays busy, so the used code is not sent again.
     finish();
   });
+})();
 </script>
