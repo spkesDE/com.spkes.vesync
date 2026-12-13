@@ -4,4 +4,4 @@ See the air quality, humidity and filter life, switch modes and fan levels, and 
 
 Devices marked as experimental are new. They work in tests, but are not yet confirmed on real devices. Feedback and diagnostic reports are very welcome.
 
-Two-factor authentication is not supported. Turn it off in the VeSync app while you add or repair a device, then turn it on again.
+Two-factor authentication with an authenticator app is supported. Homey asks for the code when you add or repair a device. When VeSync ends the login, the devices become unavailable: use the repair function and enter a new code. Codes by email are not supported.

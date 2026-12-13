@@ -1,0 +1,315 @@
+<div id="vesync-login">
+  <div class="vs-logo"><svg role="img" aria-label="VeSync" width="46" height="46" viewBox="0 0 345 345"><path fill="#002c5b" fill-rule="evenodd" d="M171,14c3.086,0.759,5.969,3.1,8,5l1,2h2l4,5h2l4,5h2l4,5h2l4,5c22.414,16.221,41.552,35.779,64,52l5,6h2l4,5h2l4,5h2l4,5h2l4,5h2l5,6h2l4,5h2l4,5h2l4,5h2l3,4h1v33h-1c-2.044-3.446-3.091-2.9-6-5l-4-5h-2l-4-5h-2l-5-6h-2l-4-5h-2l-4-5h-2l-4-5h-2l-5-6h-2l-4-5h-2l-1-2-3-2v-1h-2l-4-5h-2l-2-3h-1q-0.5-1-1-2h-2l-5-6h-2l-4-5h-2l-4-5h-2l-4-5h-2l-5-6h-2l-4-5h-2l-4-5h-2l-4-5h-2l-5-6h-2l-4-5h-2l-4-5h-2l-4-5h-2V51l-3-2-1-2h-4c-2.049,3.446-3.088,2.9-6,5l-4,5h-2l-4,5h-2l-4,5h-2l-5,6h-2l-4,5h-2l-4,5h-2l-4,5h-2l-5,6h-2l-4,5h-2l-4,5h-2l-2,3H99l-1,2H96l-5,6H89l-4,5H83l-4,5H77l-4,5H71l-4,5H65l-5,6H58l-4,5H52l-1,2-3,2v1H46l-4,5H40l-5,6H33l-4,5H27l-4,5H21c-1.733,1.251-2.576,3.579-5,5V144l8-6,2-3h2l4-5h2l4-5h2l5-6c19.96-14.45,37.027-31.568,57-46l5-6h2l4-5h2l4-5h2l4-5h2l4-5h2l5-6h2l4-5h2l4-5h2l4-5h2l4-5h2l4-5C169.865,14.609,169.43,16.432,171,14ZM53,39H78V69H76c-1.985,3.443-3.125,2.924-6,5l-4,5H64l-1,2-3,2v1H58v1c-1.736,1.434-2.413,2.308-5,3V39ZM78,150V265H53V170c2.441-1.41,3.26-3.744,5-5h2l4-5h2l4-5h2C74.579,153.142,73.674,151.191,78,150Zm188,57h25v55c0,9.623.279,18.969-2,26v4h-1v3h-1l-1,4h-1v3l-2,1-1,4-3,2v2l-6,5-3,4h-2l-1,2h-2l-1,2-6,2v1h-2v1c-12.694,5.546-39.337,3-57,3H155v-1h1l7-8,2-1v-2l3-2v-2l2-1v-2l2-1v-2h1l1-3h68v-1h3v-1h3v-1h2v-1h2l2-3h2l1-2h1v-2l3-2v-2h1l1-4h1v-3h1c1.94-5.756,1-17.55,1-25V207Z"/><path fill="#fff" fill-rule="evenodd" d="M228,140c37.906-.459,51.054,20.47,61,48H263c-3.729-8.615-21.129-31.97-36-21-18.07,5.5-25.8,31.13-33,48-14.781,34.641-29.344,90.286-59,109-28.562,18.023-56.92.586-70-19-3.6-5.168-9.8-22.189-9.432-21.9,0.175,0.137,18.807-.233,25.432-0.1,6.174,13.835,13.212,23.416,34,23,11.541-2.369,15.074-9.681,21-19,24.242-38.124,31.6-90.521,58-126,4.97-6.677,14.969-14.613,23-18C220.618,141.474,224.97,141.985,228,140Z"/></svg></div>
+
+  <form class="vs-step" id="credentials" novalidate>
+    <h1 class="vs-title" id="login-title"></h1>
+    <p class="vs-subtitle" id="login-subtitle"></p>
+
+    <div class="vs-fields">
+      <div class="vs-field">
+        <label class="vs-label" for="email" id="email-label"></label>
+        <input class="vs-input" id="email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" />
+      </div>
+      <div class="vs-field">
+        <label class="vs-label" for="password" id="password-label"></label>
+        <div class="vs-password">
+          <input class="vs-input" id="password" type="password" autocomplete="current-password" />
+          <button class="vs-eye hy-nostyle" id="toggle-password" type="button">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="vs-message" id="login-message" role="alert"></p>
+    <button class="homey-button-primary-full" id="login-submit" type="submit" disabled></button>
+  </form>
+
+  <form class="vs-step" id="code" novalidate hidden>
+    <h1 class="vs-title" id="code-title"></h1>
+    <p class="vs-subtitle" id="code-subtitle"></p>
+
+    <div class="vs-boxes" id="boxes"></div>
+    <p class="vs-message" id="code-message" role="alert"></p>
+    <button class="homey-button-primary-full" id="code-submit" type="submit" disabled></button>
+  </form>
+</div>
+
+<script type="text/javascript">
+// In a function: names on the top level of a view script are global, and
+// Homey uses the global $ (jQuery) when it changes the view
+(() => {
+  // Pairing: continue with the device list after the login
+  const finish = () => Homey.nextView();
+
+  const CODE_LENGTH = 6;
+  // Homey colors, so the view follows the light and dark theme
+  const ACCENT = 'var(--homey-color-highlight, #0082fa)';
+  const ERROR = 'var(--homey-color-text-danger, #d81c1d)';
+  const MUTED = 'var(--homey-color-text-light, #939496)';
+  const LINE = 'var(--homey-color-line, #dddee2)';
+
+  // Added from the script, so the rules apply however Homey loads the view.
+  // The id selectors and !important keep the Homey input styles out.
+  const style = document.createElement('style');
+  style.textContent = `
+    #vesync-login { display: flex; flex-direction: column; align-items: center; padding: 8px 4px 16px; }
+    #vesync-login [hidden] { display: none !important; }
+    #vesync-login .vs-logo {
+      display: flex; align-items: center; justify-content: center;
+      width: 72px; height: 72px; margin: 8px 0 20px; border-radius: 18px; background: #11c8bd;
+    }
+    /* Homey inverts pictures in the dark theme, the logo keeps its colors */
+    #vesync-login .vs-logo, #vesync-login .vs-logo svg { filter: none !important; }
+    #vesync-login .vs-step { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+    #vesync-login .vs-title { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; text-align: center; }
+    #vesync-login .vs-subtitle {
+      margin: 10px 0 0; font-size: 16px; line-height: 1.45; text-align: center;
+      color: ${MUTED};
+    }
+    #vesync-login .vs-fields { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+    #vesync-login .vs-field { display: flex; flex-direction: column; gap: 8px; }
+    #vesync-login .vs-label { font-size: 14px; color: ${MUTED}; text-transform: none !important; letter-spacing: normal !important; }
+    #vesync-login .vs-password { position: relative; }
+    #vesync-login input.vs-input, #vesync-login input.vs-box {
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      border: 1.5px solid ${LINE} !important;
+      border-radius: 12px !important;
+      outline: none !important;
+      background: var(--homey-color-component, transparent) !important;
+      color: inherit !important;
+      caret-color: ${ACCENT};
+      transition: border-color .15s, box-shadow .15s;
+    }
+    #vesync-login input.vs-input {
+      width: 100% !important; height: 52px !important; padding: 0 16px !important;
+      font-family: inherit !important; font-size: 16px !important;
+    }
+    #vesync-login #password { padding-right: 52px !important; }
+    #vesync-login input.vs-input:focus, #vesync-login input.vs-box:focus {
+      border-color: ${ACCENT} !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, ${ACCENT} 28%, transparent) !important;
+    }
+    #vesync-login .vs-eye {
+      position: absolute; top: 4px; right: 4px; width: 44px; height: 44px !important; margin: 0 !important; padding: 0; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      border: 0; background: none; cursor: pointer;
+      color: ${MUTED};
+    }
+    #vesync-login .vs-eye.is-visible { color: ${ACCENT}; }
+    #vesync-login .vs-eye:focus-visible { outline: 2px solid ${ACCENT}; outline-offset: -2px; border-radius: 10px; }
+    #vesync-login .vs-boxes { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 36px; }
+    #vesync-login .vs-gap {
+      width: 12px; height: 2px; margin: 0 4px; border-radius: 1px;
+      background: ${MUTED};
+    }
+    #vesync-login input.vs-box {
+      flex: 0 0 auto !important; width: 46px !important; min-width: 0 !important; height: 58px !important;
+      padding: 0 !important; text-align: center !important;
+      font-family: inherit !important; font-size: 26px !important; font-weight: 600 !important;
+      font-variant-numeric: tabular-nums;
+    }
+    #vesync-login input.vs-box.is-filled { border-color: ${MUTED} !important; }
+    #vesync-login .has-error input.vs-box, #vesync-login .has-error input.vs-input {
+      border-color: ${ERROR} !important; box-shadow: none !important;
+    }
+    #vesync-login .vs-boxes.has-error { animation: vs-shake .4s; }
+    @keyframes vs-shake {
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    #vesync-login .vs-message {
+      min-height: 20px; margin: 14px 0 18px; font-size: 14px; font-weight: 500; line-height: 20px;
+      text-align: center; color: ${ERROR};
+    }
+  `;
+  document.head.appendChild(style);
+
+  const $ = (id) => document.getElementById(id);
+  const text = (id, key) => { $(id).textContent = Homey.__(key); };
+
+  text('login-title', 'pair.login.title');
+  text('login-subtitle', 'pair.login.subtitle');
+  text('email-label', 'pair.login.email');
+  text('password-label', 'pair.login.password');
+  text('login-submit', 'pair.login.submit');
+  text('code-title', 'pair.two_factor.title');
+  text('code-subtitle', 'pair.two_factor.subtitle');
+  text('code-submit', 'pair.two_factor.submit');
+  $('email').placeholder = Homey.__('pair.login.email_placeholder');
+
+  // VeSync reasons start with "Login failed: ", the view already says that
+  function reason(error) {
+    const message = String(error && error.message ? error.message : error).replace(/^Login failed:\s*/i, '');
+    return message.charAt(0).toUpperCase() + message.slice(1);
+  }
+
+  function showMessage(element, message) {
+    element.textContent = message;
+  }
+
+  function setBusy(button, busy) {
+    button.classList.toggle('is-loading', busy);
+    button.disabled = busy;
+  }
+
+  /* Step 1: e-mail and password */
+
+  const credentials = $('credentials');
+  const email = $('email');
+  const password = $('password');
+  const loginButton = $('login-submit');
+  const togglePassword = $('toggle-password');
+
+  function updateLogin() {
+    loginButton.disabled = !email.value.trim() || !password.value;
+  }
+
+  function setPasswordVisible(visible) {
+    password.type = visible ? 'text' : 'password';
+    togglePassword.classList.toggle('is-visible', visible);
+    togglePassword.setAttribute('aria-label', Homey.__(visible ? 'pair.login.hide_password' : 'pair.login.show_password'));
+  }
+  setPasswordVisible(false);
+  togglePassword.addEventListener('click', () => setPasswordVisible(password.type === 'password'));
+
+  [email, password].forEach((input) => input.addEventListener('input', () => {
+    credentials.querySelector('.vs-fields').classList.remove('has-error');
+    showMessage($('login-message'), '');
+    updateLogin();
+  }));
+  email.focus();
+
+  credentials.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (loginButton.disabled) return;
+
+    setBusy(loginButton, true);
+    let result;
+    try {
+      result = await Homey.emit('login', {username: email.value.trim(), password: password.value});
+    } catch (error) {
+      credentials.querySelector('.vs-fields').classList.add('has-error');
+      showMessage($('login-message'), reason(error));
+      setBusy(loginButton, false);
+      updateLogin();
+      return;
+    }
+    if (result === 'two_factor') {
+      setBusy(loginButton, false);
+      updateLogin();
+      showCodeStep();
+    } else {
+      // Outside the try: an error of the view change is no login error
+      finish();
+    }
+  });
+
+  /* Step 2: the code of the authenticator app */
+
+  const codeForm = $('code');
+  const boxesElement = $('boxes');
+  const codeMessage = $('code-message');
+  const codeButton = $('code-submit');
+  const boxes = [];
+
+  for (let i = 0; i < CODE_LENGTH; i++) {
+    if (i === CODE_LENGTH / 2) {
+      const gap = document.createElement('span');
+      gap.className = 'vs-gap';
+      boxesElement.appendChild(gap);
+    }
+    const box = document.createElement('input');
+    box.className = 'vs-box';
+    box.type = 'text';
+    box.inputMode = 'numeric';
+    box.autocomplete = i === 0 ? 'one-time-code' : 'off';
+    box.setAttribute('aria-label', Homey.__('pair.two_factor.digit', {number: i + 1}));
+    boxesElement.appendChild(box);
+    boxes.push(box);
+  }
+
+  const code = () => boxes.map((box) => box.value).join('');
+
+  function showCodeStep() {
+    credentials.hidden = true;
+    codeForm.hidden = false;
+    boxes[0].focus();
+  }
+
+  function updateCode() {
+    boxes.forEach((box) => box.classList.toggle('is-filled', box.value !== ''));
+    codeButton.disabled = code().length !== CODE_LENGTH;
+  }
+
+  function clearCodeError() {
+    if (!boxesElement.classList.contains('has-error')) return;
+    boxesElement.classList.remove('has-error');
+    showMessage(codeMessage, '');
+  }
+
+  // Writes digits from the given box on, e.g. a pasted or autofilled code
+  function fillFrom(index, digits) {
+    for (const digit of digits) {
+      if (index >= CODE_LENGTH) break;
+      boxes[index++].value = digit;
+    }
+    boxes[Math.min(index, CODE_LENGTH - 1)].focus();
+    updateCode();
+    if (code().length === CODE_LENGTH) codeForm.requestSubmit();
+  }
+
+  boxes.forEach((box, index) => {
+    box.addEventListener('input', () => {
+      clearCodeError();
+      const digits = box.value.replace(/\D/g, '');
+      box.value = '';
+      fillFrom(index, digits);
+    });
+    box.addEventListener('paste', (event) => {
+      event.preventDefault();
+      clearCodeError();
+      fillFrom(index, (event.clipboardData.getData('text') || '').replace(/\D/g, ''));
+    });
+    box.addEventListener('keydown', (event) => {
+      if (event.key === 'Backspace' && !box.value && index > 0) {
+        event.preventDefault();
+        boxes[index - 1].value = '';
+        boxes[index - 1].focus();
+        updateCode();
+      } else if (event.key === 'ArrowLeft' && index > 0) {
+        event.preventDefault();
+        boxes[index - 1].focus();
+      } else if (event.key === 'ArrowRight' && index < CODE_LENGTH - 1) {
+        event.preventDefault();
+        boxes[index + 1].focus();
+      }
+    });
+    box.addEventListener('focus', () => box.select());
+  });
+
+  codeForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (codeButton.disabled || !/^\d{6}$/.test(code())) return;
+
+    setBusy(codeButton, true);
+    try {
+      await Homey.emit('two_factor', code());
+    } catch (error) {
+      showMessage(codeMessage, reason(error));
+      boxesElement.classList.remove('has-error');
+      void boxesElement.offsetWidth; // Restarts the shake animation
+      boxesElement.classList.add('has-error');
+      boxes.forEach((box) => { box.value = ''; });
+      boxes[0].focus();
+      setBusy(codeButton, false);
+      updateCode();
+      return;
+    }
+    // Outside the try: an error of the view change is no code error.
+    // The button stays busy, so the used code is not sent again.
+    finish();
+  });
+})();
+</script>

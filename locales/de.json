@@ -13,5 +13,23 @@
     "save": "Einstellungen speichern",
     "settings": "Einstellungen",
     "username": "Benutzername"
+  },
+  "pair": {
+    "login": {
+      "title": "Bei VeSync anmelden",
+      "subtitle": "Mit dem Konto aus der VeSync-App.",
+      "email": "E-Mail-Adresse",
+      "email_placeholder": "max@mustermann.de",
+      "password": "Passwort",
+      "show_password": "Passwort zeigen",
+      "hide_password": "Passwort verbergen",
+      "submit": "Anmelden"
+    },
+    "two_factor": {
+      "title": "Zwei-Faktor-Anmeldung",
+      "subtitle": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+      "digit": "Ziffer __number__",
+      "submit": "Anmelden"
+    }
   }
 }

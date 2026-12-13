@@ -29,6 +29,7 @@ export default class ApiHelper {
         "bizToken",
         "authorizeCode",
         "authCode",
+        "otpCode",
         "accountID",
         "accountId",
         "macID",
@@ -52,21 +53,13 @@ export default class ApiHelper {
                     email: api.username,
                     method: 'authByPWDOrOTM',
                     password: api.password,
-                    acceptLanguage: 'en',
-                    accountID: '',
-                    authProtocolType: 'generic',
-                    clientInfo: this.PHONE_BRAND,
-                    clientType: this.CLIENT_TYPE,
-                    clientVersion: this.BYPASS_APP_V,
-                    debugMode: false,
-                    osInfo: this.PHONE_OS,
-                    terminalId: this.getTerminalId(),
-                    timeZone: this.DEFAULT_TZ,
-                    token: '',
-                    userCountryCode: api.getUserCountryCode(),
-                    appID: this.APP_ID,
-                    sourceAppID: this.APP_ID,
-                    traceId: this.getTraceId(),
+                    ...this.loginClientInfo(api),
+                }
+            case BodyTypes.LOGIN_TWO_FACTOR:
+                // The caller adds bizToken, mfaMethod and the code
+                return {
+                    method: 'authBy2fa',
+                    ...this.loginClientInfo(api),
                 }
             case BodyTypes.LOGIN_LEGACY:
                 return {
@@ -255,6 +248,27 @@ export default class ApiHelper {
             'content-type': 'application/json',
             'tk': api.getToken(),
             'tz': api.getTimeZone(),
+        }
+    }
+
+    //App and phone details of the account login requests
+    private static loginClientInfo(api: VeSync): {} {
+        return {
+            acceptLanguage: 'en',
+            accountID: '',
+            authProtocolType: 'generic',
+            clientInfo: this.PHONE_BRAND,
+            clientType: this.CLIENT_TYPE,
+            clientVersion: this.BYPASS_APP_V,
+            debugMode: false,
+            osInfo: this.PHONE_OS,
+            terminalId: this.getTerminalId(),
+            timeZone: this.DEFAULT_TZ,
+            token: '',
+            userCountryCode: api.getUserCountryCode(),
+            appID: this.APP_ID,
+            sourceAppID: this.APP_ID,
+            traceId: this.getTraceId(),
         }
     }
 

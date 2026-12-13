@@ -3359,48 +3359,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -3439,48 +3403,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -3532,48 +3460,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -3626,48 +3518,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -3720,48 +3576,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -3803,48 +3623,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -3903,48 +3687,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4003,48 +3751,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4087,48 +3799,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4172,48 +3848,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4257,48 +3897,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4342,48 +3946,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4429,48 +3997,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4553,48 +4085,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4647,48 +4143,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4730,48 +4190,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4829,48 +4253,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -4930,48 +4318,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5015,48 +4367,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5099,48 +4415,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5183,48 +4463,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5267,48 +4511,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5367,48 +4575,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5466,48 +4638,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5566,48 +4702,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5661,48 +4761,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5748,48 +4812,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5890,48 +4918,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -5980,48 +4972,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -6079,48 +5035,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -6178,48 +5098,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -6288,48 +5172,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -6373,48 +5221,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -6458,48 +5270,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -6543,48 +5319,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -6628,48 +5368,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
@@ -6707,48 +5411,12 @@
       },
       "repair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address",
-              "de": "E-Mail adresse"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com",
-              "de": "max@mueller.de"
-            },
-            "passwordLabel": {
-              "en": "Password",
-              "de": "Passwort"
-            },
-            "passwordPlaceholder": {
-              "en": "Password",
-              "de": "Passwort"
-            }
-          }
+          "id": "login"
         }
       ],
       "pair": [
         {
-          "id": "login",
-          "template": "login_credentials",
-          "options": {
-            "logo": "icon.svg",
-            "usernameLabel": {
-              "en": "E-mail address"
-            },
-            "usernamePlaceholder": {
-              "en": "john@doe.com"
-            },
-            "passwordLabel": {
-              "en": "Password"
-            },
-            "passwordPlaceholder": {
-              "en": "Password"
-            }
-          }
+          "id": "login"
         },
         {
           "id": "list_my_devices",
