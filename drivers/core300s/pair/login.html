@@ -14,7 +14,7 @@
         <label class="vs-label" for="password" id="password-label"></label>
         <div class="vs-password">
           <input class="vs-input" id="password" type="password" autocomplete="current-password" />
-          <button class="vs-eye" id="toggle-password" type="button">
+          <button class="vs-eye hy-nostyle" id="toggle-password" type="button">
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
@@ -42,8 +42,11 @@
   const finish = () => Homey.nextView();
 
   const CODE_LENGTH = 6;
-  const ACCENT = '#3d8bff';
-  const ERROR = '#e5484d';
+  // Homey colors, so the view follows the light and dark theme
+  const ACCENT = 'var(--homey-color-highlight, #0082fa)';
+  const ERROR = 'var(--homey-color-text-danger, #d81c1d)';
+  const MUTED = 'var(--homey-color-text-light, #939496)';
+  const LINE = 'var(--homey-color-line, #dddee2)';
 
   // Added from the script, so the rules apply however Homey loads the view.
   // The id selectors and !important keep the Homey input styles out.
@@ -55,24 +58,26 @@
       display: flex; align-items: center; justify-content: center;
       width: 72px; height: 72px; margin: 8px 0 20px; border-radius: 18px; background: #11c8bd;
     }
+    /* Homey inverts pictures in the dark theme, the logo keeps its colors */
+    #vesync-login .vs-logo, #vesync-login .vs-logo svg { filter: none !important; }
     #vesync-login .vs-step { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
     #vesync-login .vs-title { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; text-align: center; }
     #vesync-login .vs-subtitle, #vesync-login .vs-note {
       margin: 10px 0 0; font-size: 16px; line-height: 1.45; text-align: center;
-      color: color-mix(in srgb, currentColor 62%, transparent);
+      color: ${MUTED};
     }
     #vesync-login .vs-note { margin-top: 20px; font-size: 14px; }
     #vesync-login .vs-fields { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
     #vesync-login .vs-field { display: flex; flex-direction: column; gap: 8px; }
-    #vesync-login .vs-label { font-size: 14px; color: color-mix(in srgb, currentColor 68%, transparent); }
+    #vesync-login .vs-label { font-size: 14px; color: ${MUTED}; text-transform: none !important; letter-spacing: normal !important; }
     #vesync-login .vs-password { position: relative; }
     #vesync-login input.vs-input, #vesync-login input.vs-box {
       box-sizing: border-box !important;
       margin: 0 !important;
-      border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent) !important;
+      border: 1.5px solid ${LINE} !important;
       border-radius: 12px !important;
       outline: none !important;
-      background: color-mix(in srgb, currentColor 5%, transparent) !important;
+      background: var(--homey-color-component, transparent) !important;
       color: inherit !important;
       caret-color: ${ACCENT};
       transition: border-color .15s, box-shadow .15s;
@@ -87,17 +92,17 @@
       box-shadow: 0 0 0 3px color-mix(in srgb, ${ACCENT} 28%, transparent) !important;
     }
     #vesync-login .vs-eye {
-      position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0;
+      position: absolute; top: 4px; right: 4px; width: 44px; height: 44px !important; margin: 0 !important; padding: 0; border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
       border: 0; background: none; cursor: pointer;
-      color: color-mix(in srgb, currentColor 62%, transparent);
+      color: ${MUTED};
     }
     #vesync-login .vs-eye.is-visible { color: ${ACCENT}; }
     #vesync-login .vs-eye:focus-visible { outline: 2px solid ${ACCENT}; outline-offset: -2px; border-radius: 10px; }
     #vesync-login .vs-boxes { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 36px; }
     #vesync-login .vs-gap {
       width: 12px; height: 2px; margin: 0 4px; border-radius: 1px;
-      background: color-mix(in srgb, currentColor 35%, transparent);
+      background: ${MUTED};
     }
     #vesync-login input.vs-box {
       flex: 0 0 auto !important; width: 46px !important; min-width: 0 !important; height: 58px !important;
@@ -105,7 +110,7 @@
       font-family: inherit !important; font-size: 26px !important; font-weight: 600 !important;
       font-variant-numeric: tabular-nums;
     }
-    #vesync-login input.vs-box.is-filled { border-color: color-mix(in srgb, currentColor 50%, transparent) !important; }
+    #vesync-login input.vs-box.is-filled { border-color: ${MUTED} !important; }
     #vesync-login .has-error input.vs-box, #vesync-login .has-error input.vs-input {
       border-color: ${ERROR} !important; box-shadow: none !important;
     }
@@ -118,7 +123,7 @@
       min-height: 20px; margin: 14px 0 18px; font-size: 14px; font-weight: 500; line-height: 20px;
       text-align: center; color: ${ERROR};
     }
-    #vesync-login .vs-message.is-hint { font-weight: 400; color: color-mix(in srgb, currentColor 62%, transparent); }
+    #vesync-login .vs-message.is-hint { font-weight: 400; color: ${MUTED}; }
   `;
   document.head.appendChild(style);
 
