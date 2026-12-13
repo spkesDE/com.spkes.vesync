@@ -62,6 +62,8 @@ Experimental devices are new and not yet confirmed on real devices. If you own o
 | Cosori Turbo Tower Air Fryer | stable | CAF-DC111S-AEU |
 | Cosori TurboBlaze Air Fryer | experimental | CAF-DC601S-WUS, CAF-DC601S-WUSR |
 
+On the Dual Blaze TwinFry, Homey sends the program, time and temperature, but the cook starts only after you press start on the fryer panel. Cosori does not allow a remote start for this model.
+
 ### Smart plugs
 
 | Device | Status | Models |
