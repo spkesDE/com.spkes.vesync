@@ -15,6 +15,12 @@ class SproutHumidifier extends HumidifierDeviceBase {
         const capabilities: string[] = this.driver.manifest.capabilities;
         await Promise.all(capabilities.map((capability) => this.checkForCapability(capability)));
         await super.onInit();
+        await this.setCapabilityOptions("measure_filter_life", {
+            title: {en: "Wick filter", de: "Dochtfilter"},
+        }).catch(this.error);
+        await this.setCapabilityOptions("measure_hepa_filter_life", {
+            title: {en: "HEPA filter", de: "HEPA-Filter"},
+        }).catch(this.error);
         this.registerCapabilityListener("onoff", async (value) => {
             await this.setMode(value ? "on" : "off");
             await this.updateDevice();
