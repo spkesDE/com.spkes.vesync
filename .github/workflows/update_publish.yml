@@ -36,11 +36,18 @@ jobs:
 
       - name: Extract current version
         id: extract_version
+        env:
+          # The label "major" or "minor" on the pull request picks the part of the version to raise
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: |
           version=$(jq -r .version .homeycompose/app.json)
           echo "Current version: $version"
           IFS='.' read -r major minor patch <<< "$version"
-          patch=$((patch + 1))
+          case ",$LABELS," in
+            *,major,*) major=$((major + 1)); minor=0; patch=0 ;;
+            *,minor,*) minor=$((minor + 1)); patch=0 ;;
+            *) patch=$((patch + 1)) ;;
+          esac
           new_version="$major.$minor.$patch"
           echo "new_version=$new_version" >> $GITHUB_OUTPUT
 
