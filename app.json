@@ -3541,8 +3541,8 @@
     },
     {
       "name": {
-        "en": "Cosori Dual Blaze TwinFry Air Fryer (Experimental)",
-        "de": "Cosori Dual Blaze TwinFry Heissluftfritteuse (Experimentell)"
+        "en": "Cosori Dual Blaze TwinFry Air Fryer",
+        "de": "Cosori Dual Blaze TwinFry Heissluftfritteuse"
       },
       "class": "airfryer",
       "capabilities": [

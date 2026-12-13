@@ -56,7 +56,7 @@ Experimental devices are new and not yet confirmed on real devices. If you own o
 | Device | Status | Models |
 |---|---|---|
 | Cosori Dual Blaze Air Fryer | experimental | CAF-P583S-KEU, CAF-P583S-KUS |
-| Cosori Dual Blaze TwinFry Air Fryer | experimental | CAF-TF101S, CAF-TF101S-AEU, CAF-TF101S-AEUR, CAF-TF101S-AUKR, CAF-TF102S, CAF-TF102S-AIT |
+| Cosori Dual Blaze TwinFry Air Fryer | stable | CAF-TF101S, CAF-TF101S-AEU, CAF-TF101S-AEUR, CAF-TF101S-AUKR, CAF-TF102S, CAF-TF102S-AIT |
 | Cosori Smart Air Fryer CS158 | experimental | CS137-AF, CS137-AF/CS158-AF, CS158-AF |
 | Cosori Smart Air Fryer CS358 | experimental | CS358-AF |
 | Cosori Turbo Tower Air Fryer | stable | CAF-DC111S-AEU |
