@@ -183,16 +183,23 @@
     if (loginButton.disabled) return;
 
     setBusy(loginButton, true);
+    let result;
     try {
-      const result = await Homey.emit('login', {username: email.value.trim(), password: password.value});
-      if (result === 'two_factor') showCodeStep();
-      else finish();
+      result = await Homey.emit('login', {username: email.value.trim(), password: password.value});
     } catch (error) {
       credentials.querySelector('.vs-fields').classList.add('has-error');
       showMessage($('login-message'), reason(error));
-    } finally {
       setBusy(loginButton, false);
       updateLogin();
+      return;
+    }
+    if (result === 'two_factor') {
+      setBusy(loginButton, false);
+      updateLogin();
+      showCodeStep();
+    } else {
+      // Outside the try: an error of the view change is no login error
+      finish();
     }
   });
 
@@ -286,7 +293,6 @@
     setBusy(codeButton, true);
     try {
       await Homey.emit('two_factor', code());
-      finish();
     } catch (error) {
       showMessage(codeMessage, reason(error));
       boxesElement.classList.remove('has-error');
@@ -294,9 +300,12 @@
       boxesElement.classList.add('has-error');
       boxes.forEach((box) => { box.value = ''; });
       boxes[0].focus();
-      // Stays busy after a success, so the used code is not sent again
       setBusy(codeButton, false);
       updateCode();
+      return;
     }
+    // Outside the try: an error of the view change is no code error.
+    // The button stays busy, so the used code is not sent again.
+    finish();
   });
 </script>
