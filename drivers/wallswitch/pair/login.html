@@ -23,7 +23,6 @@
 
     <p class="vs-message" id="login-message" role="alert"></p>
     <button class="homey-button-primary-full" id="login-submit" type="submit" disabled></button>
-    <p class="vs-note" id="login-note"></p>
   </form>
 
   <form class="vs-step" id="code" novalidate hidden>
@@ -33,7 +32,6 @@
     <div class="vs-boxes" id="boxes"></div>
     <p class="vs-message" id="code-message" role="alert"></p>
     <button class="homey-button-primary-full" id="code-submit" type="submit" disabled></button>
-    <p class="vs-note" id="code-note"></p>
   </form>
 </div>
 
@@ -62,11 +60,10 @@
     #vesync-login .vs-logo, #vesync-login .vs-logo svg { filter: none !important; }
     #vesync-login .vs-step { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
     #vesync-login .vs-title { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; text-align: center; }
-    #vesync-login .vs-subtitle, #vesync-login .vs-note {
+    #vesync-login .vs-subtitle {
       margin: 10px 0 0; font-size: 16px; line-height: 1.45; text-align: center;
       color: ${MUTED};
     }
-    #vesync-login .vs-note { margin-top: 20px; font-size: 14px; }
     #vesync-login .vs-fields { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
     #vesync-login .vs-field { display: flex; flex-direction: column; gap: 8px; }
     #vesync-login .vs-label { font-size: 14px; color: ${MUTED}; text-transform: none !important; letter-spacing: normal !important; }
@@ -123,7 +120,6 @@
       min-height: 20px; margin: 14px 0 18px; font-size: 14px; font-weight: 500; line-height: 20px;
       text-align: center; color: ${ERROR};
     }
-    #vesync-login .vs-message.is-hint { font-weight: 400; color: ${MUTED}; }
   `;
   document.head.appendChild(style);
 
@@ -135,11 +131,9 @@
   text('email-label', 'pair.login.email');
   text('password-label', 'pair.login.password');
   text('login-submit', 'pair.login.submit');
-  text('login-note', 'pair.login.two_factor_note');
   text('code-title', 'pair.two_factor.title');
   text('code-subtitle', 'pair.two_factor.subtitle');
   text('code-submit', 'pair.two_factor.submit');
-  text('code-note', 'pair.two_factor.auto_note');
   $('email').placeholder = Homey.__('pair.login.email_placeholder');
 
   // VeSync reasons start with "Login failed: ", the view already says that
@@ -148,9 +142,8 @@
     return message.charAt(0).toUpperCase() + message.slice(1);
   }
 
-  function showMessage(element, message, isHint) {
+  function showMessage(element, message) {
     element.textContent = message;
-    element.classList.toggle('is-hint', Boolean(isHint));
   }
 
   function setBusy(button, busy) {
@@ -228,12 +221,10 @@
   }
 
   const code = () => boxes.map((box) => box.value).join('');
-  const refreshHint = () => showMessage(codeMessage, Homey.__('pair.two_factor.refresh_hint'), true);
 
   function showCodeStep() {
     credentials.hidden = true;
     codeForm.hidden = false;
-    refreshHint();
     boxes[0].focus();
   }
 
@@ -245,7 +236,7 @@
   function clearCodeError() {
     if (!boxesElement.classList.contains('has-error')) return;
     boxesElement.classList.remove('has-error');
-    refreshHint();
+    showMessage(codeMessage, '');
   }
 
   // Writes digits from the given box on, e.g. a pasted or autofilled code

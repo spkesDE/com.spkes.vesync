@@ -23,15 +23,12 @@
       "password": "Password",
       "show_password": "Show password",
       "hide_password": "Hide password",
-      "submit": "Log in",
-      "two_factor_note": "Do you use two-factor authentication? After the password, Homey asks for the code of your authenticator app."
+      "submit": "Log in"
     },
     "two_factor": {
       "title": "Two-factor authentication",
       "subtitle": "Enter the 6-digit code of your authenticator app.",
       "digit": "Digit __number__",
-      "refresh_hint": "The code changes every 30 seconds.",
-      "auto_note": "Homey logs in as soon as all 6 digits are entered.",
       "submit": "Log in"
     }
   }
