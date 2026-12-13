@@ -319,5 +319,8 @@
   },
   "1.0.41": {
     "en": "Log in with two-factor authentication and the Sprout Humidifier, Oasis 450S and Everest Air are no longer experimental"
+  },
+  "2.0.0": {
+    "en": "Log in with two-factor authentication and a new login screen"
   }
 }
