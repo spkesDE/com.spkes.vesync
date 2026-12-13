@@ -66,6 +66,8 @@ export default class AirFryerDeviceBase extends HomeyDeviceBase {
                 if (this.getCookStatusCapabilityValue() !== 'standby') {
                     throw new Error('Turn the fryer off before changing the cook temperature.');
                 }
+
+                this.assertCookTempInRange(this.getSelectedProgram(), value);
             });
         }
 
@@ -86,6 +88,7 @@ export default class AirFryerDeviceBase extends HomeyDeviceBase {
         await this.ensurePresetsLoaded();
         const program = this.normalizeFlowProgram(programId);
         this.assertProgramSupported(program);
+        this.assertCookTempInRange(program, this.getSelectedCookTemp());
         const tempUnit = this.device.status?.tempUnit ?? 'c';
         const payload = this.buildStartPayload(program, tempUnit);
         await this.runCommandWithOptimisticCapabilities([
@@ -566,6 +569,14 @@ export default class AirFryerDeviceBase extends HomeyDeviceBase {
     private assertProgramSupported(programId: CookProgramId): void {
         if (!this.isProgramSupported(programId)) {
             throw new Error(`Program not supported by this fryer: ${programId}`);
+        }
+    }
+
+    private assertCookTempInRange(programId: CookProgramId, cookTemp: number): void {
+        const range = this.device.getCookTempRange(this.programIdToMode(programId));
+        if (range && (cookTemp < range.min || cookTemp > range.max)) {
+            const unit = this.device.status?.tempUnit === 'f' ? '°F' : '°C';
+            throw new Error(`Set a cook temperature from ${range.min} to ${range.max} ${unit} for this program.`);
         }
     }
 }

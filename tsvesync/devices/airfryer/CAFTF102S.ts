@@ -37,6 +37,22 @@ export default class CAFTF102S extends BasicAirFryer {
         {mode: 'Dry', cookTempC: 55, cookSetTime: 360 * 60},
     ];
 
+    // Each program has its own temperature range on the fryer panel (°C)
+    private static readonly tempRangesC: Record<string, { min: number; max: number }> = {
+        airfry: {min: 120, max: 205},
+        roast: {min: 120, max: 205},
+        bake: {min: 80, max: 205},
+        grill: {min: 205, max: 240},
+        reheat: {min: 40, max: 205},
+    };
+
+    public getCookTempRange(mode: string): { min: number; max: number } | undefined {
+        const range = CAFTF102S.tempRangesC[this.normalizeModeKey(mode)];
+        if (!range || this.status?.tempUnit !== 'f') return range;
+        const toFahrenheit = (celsius: number) => Math.round(celsius * 9 / 5 + 32);
+        return {min: toFahrenheit(range.min), max: toFahrenheit(range.max)};
+    }
+
     public async getPresetRecipe(): Promise<IApiResponse<{ menu: IAirFryerPreset[] }>> {
         // The fryer's own menu wins where it answers, the table covers the rest
         const response = await super.getPresetRecipe().catch(() => null);

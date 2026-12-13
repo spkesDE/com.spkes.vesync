@@ -28,7 +28,7 @@ class CAFTF102SDriver extends Homey.Driver {
                     if (d instanceof CAFTF102S) {
                         [1, 2].forEach((chamber) => {
                             devicesList.push({
-                                name: `${d.device.deviceName} Basket ${chamber} (Experimental)`,
+                                name: `${d.device.deviceName} Basket ${chamber}`,
                                 data: {
                                     id: `${d.device.uuid}:${chamber}`,
                                     uuid: d.device.uuid,
