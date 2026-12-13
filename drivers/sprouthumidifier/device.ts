@@ -109,13 +109,14 @@ class SproutHumidifier extends HumidifierDeviceBase {
         if (automaticDrying !== undefined) await this.setCapabilityIfPresent("sprout_automatic_drying", automaticDrying);
         if (wickFilterLife !== undefined) await this.setCapabilityIfPresent("measure_filter_life", wickFilterLife);
         if (hepaFilterLife !== undefined) await this.setCapabilityIfPresent("measure_hepa_filter_life", hepaFilterLife);
-        if (dryingState === "off") {
+        // While paused the device only waits to dry later, so it does not count as drying.
+        if (dryingState !== undefined && dryingState !== "running") {
             await this.setCapabilityIfPresent("measure_drying_remaining", 0);
         } else if (dryingRemaining !== undefined) {
             await this.setCapabilityIfPresent("measure_drying_remaining", Math.ceil(dryingRemaining / 60));
         }
         if (dryingState !== undefined) {
-            await this.setCapabilityIfPresent("sprout_drying", dryingState !== "off");
+            await this.setCapabilityIfPresent("sprout_drying", dryingState === "running");
             await this.setCapabilityIfPresent("sprout_drying_status", dryingState);
             const previousState = this.previousDryingState;
             this.previousDryingState = dryingState;
